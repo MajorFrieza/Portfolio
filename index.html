@@ -7,80 +7,200 @@
 <meta name="description" content="Hafizh Armansyah Bin Mohamad Azmi, Software Engineering graduate from UNIMAS, based in Kuching.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--ink:#1a1a1a;--muted:#5c5c5c;--link:#1f4fbf;--rule:#e4e4e4}
-@media (prefers-color-scheme:dark){:root{--bg:#161616;--ink:#e6e6e6;--muted:#a0a0a0;--link:#8ab4ff;--rule:#2c2c2c}}
+:root{
+  --night:#140e27;
+  --dusk:#1e1538;
+  --violet:#9d4edd;
+  --lavender:#e0aaff;
+  --lamp:#f2b45a;
+  --ink:#ece6f5;
+  --muted:#a99cc0;
+  --rule:#3a2c5c;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.7 'Source Serif 4',Georgia,serif}
-a{color:var(--link);text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--link);outline-offset:3px}
-.page{max-width:60rem;margin:0 auto;padding:3rem 1.5rem 5rem;display:grid;grid-template-columns:13rem minmax(0,38rem);gap:4rem}
-aside{align-self:start;position:sticky;top:3rem}
-.me{display:block;width:8rem;height:8rem;border-radius:50%;object-fit:cover;margin:0 0 1.25rem}
-h1{font:600 1.6rem/1.2 'Source Serif 4',Georgia,serif;margin:0 0 .5rem}
-aside p{margin:0 0 1rem;color:var(--muted);font-size:1rem}
-aside ul{list-style:none;padding:0;margin:0;font-size:1rem}
-aside li{margin-bottom:.3rem}
-h2{font:600 1.15rem/1.3 'Source Serif 4',Georgia,serif;margin:3rem 0 .75rem}
-h2:first-child{margin-top:0}
-main p{margin:0 0 1rem}
-.when{color:var(--muted);font-style:italic;margin:-.4rem 0 .75rem}
-img.shot{display:block;width:100%;height:auto;border:1px solid var(--rule);margin:0 0 1rem}
-@media (max-width:820px){
-  .page{grid-template-columns:1fr;gap:2.5rem;padding-top:2rem}
-  aside{position:static}
+html{background:var(--night)}
+body{
+  margin:0;color:var(--ink);
+  font:400 1.0625rem/1.75 'Literata',Georgia,serif;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%,rgba(157,78,221,.28),transparent 70%),
+    radial-gradient(40rem 30rem at -10% 30%,rgba(242,180,90,.08),transparent 70%),
+    var(--night);
+  min-height:100vh;
+}
+a{color:var(--lamp);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:#ffd08a}
+a:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-radius:2px}
+
+/* Hero */
+.hero{
+  max-width:68rem;margin:0 auto;padding:4.5rem 1.5rem 3rem;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:3.5rem;align-items:center;
+}
+h1{
+  font:700 clamp(2.6rem,6vw,4.4rem)/1 'Pixelify Sans',monospace;
+  margin:0 0 1.25rem;color:var(--lavender);letter-spacing:.01em;
+  text-shadow:0 0 28px rgba(157,78,221,.55),0 0 2px rgba(224,170,255,.6);
+}
+.fullname{color:var(--muted);margin:0 0 .25rem;font-size:1rem}
+.lede{font-size:1.3rem;line-height:1.5;margin:0 0 2rem;max-width:30rem}
+.links{display:flex;flex-wrap:wrap;gap:.75rem;padding:0;margin:0;list-style:none}
+.links a{
+  display:inline-block;padding:.55rem 1.1rem;border:1px solid var(--rule);border-radius:999px;
+  color:var(--ink);text-decoration:none;font-size:.95rem;background:rgba(30,21,56,.6);
+  transition:border-color .2s,color .2s;
+}
+.links a:hover{border-color:var(--lamp);color:var(--lamp)}
+.links a.primary{border-color:var(--lamp);color:var(--lamp)}
+
+/* The window */
+.window{
+  position:relative;margin:0;border-radius:6px;overflow:hidden;
+  box-shadow:0 0 0 1px var(--rule),0 0 60px rgba(157,78,221,.35),0 30px 60px rgba(0,0,0,.45);
+  image-rendering:pixelated;
+}
+.window img{display:block;width:100%;height:auto}
+.window::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    repeating-linear-gradient(103deg,transparent 0 46px,rgba(224,170,255,.10) 46px 47px,transparent 47px 92px),
+    repeating-linear-gradient(101deg,transparent 0 71px,rgba(255,255,255,.07) 71px 72px,transparent 72px 140px);
+  background-size:100% 220px,100% 300px;
+  animation:rain 1.4s linear infinite;
+  mix-blend-mode:screen;
+}
+@keyframes rain{to{background-position:-40px 220px,-60px 300px}}
+.window figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:.6rem .9rem;font-size:.8rem;color:var(--muted);
+  background:linear-gradient(transparent,rgba(20,14,39,.85));
+}
+
+/* Body */
+main{max-width:42rem;margin:0 auto;padding:1rem 1.5rem 5rem}
+section{padding:2.5rem 0;border-top:1px solid var(--rule)}
+h2{
+  font:500 1.5rem/1.2 'Pixelify Sans',monospace;color:var(--lavender);margin:0 0 1.25rem;
+}
+p{margin:0 0 1rem}
+.project{margin:0 0 2.5rem}
+.project:last-child{margin-bottom:0}
+.project h3{font:600 1.25rem/1.3 'Literata',Georgia,serif;margin:0 0 .2rem}
+.context{color:var(--muted);font-style:italic;margin:0 0 .9rem}
+.stack{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:.25rem 0 0;list-style:none}
+.stack li{
+  font-size:.82rem;padding:.15rem .6rem;border-radius:4px;color:var(--lavender);
+  background:rgba(157,78,221,.14);border:1px solid rgba(157,78,221,.3);
+}
+.view{font-size:.95rem}
+.about{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1.75rem;align-items:start}
+.about img{width:7.5rem;height:7.5rem;border-radius:50%;object-fit:cover;object-position:50% 30%;
+  box-shadow:0 0 0 2px var(--night),0 0 0 3px var(--violet),0 0 30px rgba(157,78,221,.45)}
+@media (max-width:520px){.about{grid-template-columns:1fr}.about img{width:6.5rem;height:6.5rem}}
+.contact p{font-size:1.15rem}
+footer{max-width:42rem;margin:0 auto;padding:0 1.5rem 3rem;color:var(--muted);font-size:.85rem}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:2.5rem;padding-top:3rem}
+  .window{max-width:30rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .window::after{animation:none}
+  .links a{transition:none}
 }
 </style>
 </head>
 <body>
-<div class="page">
-<aside>
-  <img class="me" src="profile.jpg" alt="Photo of Hafizh Armansyah" onerror="this.remove()">
-  <h1>Hafizh Armansyah Bin Mohamad Azmi</h1>
-  <p>Software Engineer Graduate, Kuching, Sarawak</p>
-  <ul>
-    <li><a href="profile.jpg"></a></li>
-    <li><a target="_blank" href="https://github.com/MajorFrieza">GitHub</a></li>
-    <li><a target="_blank" href="mailto:hafizhazmi.kassim@gmail.com">Email</a></li>
-    <li><a target="_blank" href="Resume-Hafizh.pdf">Resume (PDF)</a></li>
-  </ul>
-</aside>
+
+<header class="hero">
+  <div>
+    <h1>Hafizh Armansyah</h1>
+    <p class="fullname">Hafizh Armansyah Bin Mohamad Azmi</p>
+    <p class="lede">Software engineering graduate from Kuching, Sarawak. I build mobile apps, web apps and tools that put AI to real use.</p>
+    <ul class="links">
+      <li><a class="primary" href="mailto:hafizhazmi.kassim@gmail.com">Email me</a></li>
+      <li><a target="_blank" rel="noopener" href="Resume-Hafizh.pdf">Resume (PDF)</a></li>
+      <li><a target="_blank" rel="noopener" href="https://github.com/MajorFrieza">GitHub</a></li>
+      <li><a target="_blank" rel="noopener" href="https://linkedin.com/in/hafizh-armansyah-777892214">LinkedIn</a></li>
+    </ul>
+  </div>
+  <figure class="window">
+    <img src="night.png" width="800" height="800" alt="Pixel art of Hafizh coding on a laptop by a rainy window at night">
+    <figcaption>Most of my best work happens around here.</figcaption>
+  </figure>
+</header>
 
 <main>
-  <h2>About</h2>
-  <p>I finished my Software Engineering degree at UNIMAS in June 2026 and I am waiting for convocation in November. I live in Kuching and I am looking for my first developer job.</p>
-  <p>Outside of coding, I was commissioned as a Second Lieutenant through UNIMAS's Reserve Officers' Training Unit in September 2025.</p>
+  <section>
+    <h2>About</h2>
+    <div class="about">
+    <img src="me.jpg" width="400" height="400" alt="Photo of Hafizh Armansyah">
+    <div>
+    <p>I finished my Software Engineering degree at UNIMAS in 2026. Right now I work as a Protege Data Analyst at UNIMAS, and I am looking for a full time developer role.</p>
+    <p>Outside of coding, I was commissioned as a Second Lieutenant through UNIMAS's Reserve Officers' Training Unit in September 2025.</p>
+    </div>
+    </div>
+  </section>
 
-  <h2>FOLIO</h2>
-  <p class="when">Personal project, 2026</p>
-  <p><a target="_blank" href="JOB_TRACKER_SHOWCASE.html">View</a> 
-  <p>A web app for keeping track of job applications. You log in, add applications and move them across a Kanban board as their status changes. The Gemini API generates an AI summary for each application.</p>
-  <p>The REST API endpoints check who is logged in and only return that user's applications. Built with Django and MongoDB Atlas, and deployed on Render.</p>
-  
-  <h2>UNIMAS FoodHub</h2>
-  <p class="when">Final year project, finished January 2026</p>
-  <a target="_blank" href="UNIMAS_FoodHub_Exhibition.html">View</a>
-  <p>A pickup ordering app for UNIMAS. Customers browse a menu, place an order and watch its status update live. Vendors have their own side where they manage their menu and fulfil orders. It is pickup only for now, no delivery.</p>
-  <p>I built it alone in Flutter and Firebase, from requirements through to testing.</p>
+  <section>
+    <h2>Projects</h2>
 
-  <h2>MeteorShield Sarawak</h2>
-  <p class="when">NASA Space Apps Challenge, October 2025</p>
-  <a target="_blank" href="https://meteorshield-sarawak.streamlit.app/">View</a>
-  <p>A warning and risk visualisation tool for asteroids and earthquakes that could affect Sarawak and Southeast Asia. It pulls asteroid data from NASA's NEO Feed API and earthquake data from USGS, and shows both on hazard maps.</p>
-  <p>You can simulate an impact (blast radius, crater, tsunami and seismic effects), and it uses an LLM to write a short summary and a PDF report for emergency planning. There is also a mode where you click any spot on the map and launch an asteroid at it, to help people understand planetary defence.</p>
-  <p>Built with Python, Streamlit, Matplotlib and Plotly.</p>
+    <article class="project">
+      <h3>FOLIO</h3>
+      <p class="context">Personal project, 2026</p>
+      <p>A web app for keeping track of job applications. You log in, add applications and move them across a Kanban board as their status changes. The Gemini API generates an AI summary for each application.</p>
+      <p>The REST API endpoints check who is logged in and only return that user's applications. Deployed on Render.</p>
+      <p class="view"><a target="_blank" rel="noopener" href="JOB_TRACKER_SHOWCASE.html">See the project</a></p>
+      <ul class="stack"><li>Django</li><li>MongoDB Atlas</li><li>Gemini API</li><li>Render</li></ul>
+    </article>
 
-  <h2>Internship</h2>
-  <p class="when">Operation Executive and System Analyst, Mutiara Technology Centre, 2025</p>
-  <p>I tested the company's live websites, including a Sarawak NGO site, Kuching City FC's site and some client projects, and wrote the user manuals for staff and clients. I sat in on client meetings with the CEO about an attendance management system. I also went to Miri on my own to help run a training programme for government staff, and helped at a trainer-led event in Bintulu.</p>
+    <article class="project">
+      <h3>UNIMAS FoodHub</h3>
+      <p class="context">Final year project, finished January 2026</p>
+      <p>A pickup ordering app for UNIMAS. Customers browse a menu, place an order and watch its status update live. Vendors have their own side where they manage their menu and fulfil orders. It is pickup only for now, no delivery.</p>
+      <p>I built it alone, from requirements through to testing.</p>
+      <p class="view"><a target="_blank" rel="noopener" href="UNIMAS_FoodHub_Exhibition.html">See the project</a></p>
+      <ul class="stack"><li>Flutter</li><li>Firebase</li></ul>
+    </article>
 
-  <h2>What I work with</h2>
-  <p>Python, Dart, JavaScript, Java, C and C++. Flutter for apps, HTML and CSS for the web. Firebase and MySQL for data, Git and GitHub for version control. I speak English, Bahasa Malaysia and Bahasa Indonesia.</p>
+    <article class="project">
+      <h3>MeteorShield Sarawak</h3>
+      <p class="context">NASA Space Apps Challenge, October 2025</p>
+      <p>A warning and risk visualisation tool for asteroids and earthquakes that could affect Sarawak and Southeast Asia. It pulls asteroid data from NASA's NEO Feed API and earthquake data from USGS, and shows both on hazard maps.</p>
+      <p>You can simulate an impact (blast radius, crater, tsunami and seismic effects), and it uses an LLM to write a short summary and a PDF report for emergency planning. There is also a mode where you click any spot on the map and launch an asteroid at it, to help people understand planetary defence.</p>
+      <p class="view"><a target="_blank" rel="noopener" href="https://meteorshield-sarawak.streamlit.app/">Try the live app</a></p>
+      <ul class="stack"><li>Python</li><li>Streamlit</li><li>Matplotlib</li><li>Plotly</li></ul>
+    </article>
+  </section>
 
-  <h2>Get in touch</h2>
-  <p><a href="mailto:hafizhazmi.kassim@gmail.com">hafizhazmi.kassim@gmail.com</a></p>
+  <section>
+    <h2>Experience</h2>
+    <article class="project">
+      <h3>Protege Data Analyst, UNIMAS</h3>
+      <p class="context">November 2026 to now, through Maltimur Resources Sdn Bhd</p>
+      <p>I am placed at Universiti Malaysia Sarawak under the PROTEGE programme, attached to the Deputy Vice Chancellor Office, where I work on data analysis and reporting.</p>
+    </article>
+    <article class="project">
+      <h3>Mutiara Technology Centre</h3>
+      <p class="context">Operation Executive and System Analyst internship, March to September 2025</p>
+      <p>I tested the company's live websites, including a Sarawak NGO site, Kuching City FC's site and some client projects, and wrote the user manuals for staff and clients. I sat in on client meetings with the CEO about an attendance management system. I also went to Miri on my own to help run a training programme for government staff, and helped at a trainer led event in Bintulu.</p>
+    </article>
+  </section>
+
+  <section>
+    <h2>What I work with</h2>
+    <p>Python, Dart, JavaScript, Java, C and C++. Flutter for apps, HTML and CSS for the web. Firebase and MySQL for data, Git and GitHub for version control.</p>
+    <p>I speak English, Bahasa Malaysia and Bahasa Indonesia.</p>
+  </section>
+
+  <section class="contact">
+    <h2>Get in touch</h2>
+    <p>The quickest way to reach me is email: <a href="mailto:hafizhazmi.kassim@gmail.com">hafizhazmi.kassim@gmail.com</a></p>
+  </section>
 </main>
-</div>
+
+<footer>Made in Kuching, usually late at night.</footer>
+
 </body>
 </html>
