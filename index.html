@@ -52,9 +52,9 @@
       <h2>About</h2>
       <div class="about">
         <div>
-          <p>I finished my Software Engineering degree at UNIMAS in 2026. Right now I work as a Data Analyst
-            at
-            UNIMAS Chancellory under Deputy Vice Chancellor HEPA. I am also actively looking for a full time Software Engineer and its related role.</p>
+          <p>I finished my Software Engineering degree at UNIMAS in 2026. Right now I work as a Data Analyst at the
+            UNIMAS Chancellery, in the Deputy Vice-Chancellor (Student Affairs and Alumni) Office. I am also looking for a
+            full-time software engineering and its related role.</p>
           <p>Outside of coding, I am a Second Lieutenant in the Malaysian Armed Forces Reserve. I trained for three
             years in PALAPES, the university reserve officer programme, through UNIMAS's Reserve Officers' Training
             Unit. I was commissioned into the Army's Territorial Army Regiment on 13 September 2025 at the <a
@@ -67,26 +67,15 @@
     </section>
 
     <section>
-      <h2>Projects</h2>
+      <h2>Featured projects</h2>
 
-      <article class="project">
-        <h3>FOLIO</h3>
-        <p class="context">Personal project for exploring tech stacks, 2026</p>
-        <p>A web app for keeping track of job applications. You log in, add applications and move them across a Kanban
-          board as their status changes. The Gemini API generates an AI summary for each application.</p>
-        <p>The REST API endpoints check who is logged in and only return that user's applications. Deployed on Render.
-        </p>
-        <p class="view"><a target="_blank" rel="noopener"
-            href="https://ai-powered-job-application-tracker-ggdf.onrender.com/">View</a></p>
-        <ul class="stack">
-          <li>Django</li>
-          <li>MongoDB Atlas</li>
-          <li>Gemini API</li>
-          <li>Render</li>
-        </ul>
-      </article>
-
-      <article class="project">
+      <article class="project featured">
+        <!-- Add the CCTV media here once you have it, e.g.:
+        <figure class="demo">
+          <img src="media/cctv.webp" width="960" height="600" loading="lazy"
+            alt="CCTV People Counter dashboard showing entries, exits and busiest hours">
+        </figure>
+        -->
         <h3>CCTV People Counter</h3>
         <p class="context">Built for the Director of the UNIMAS Sports Centre, 2026</p>
         <p>A system that counts how many people enter and leave a place using CCTV. You draw a line across the camera
@@ -103,11 +92,20 @@
         </ul>
       </article>
 
-      <article class="project">
+      <article class="project featured">
+        <figure class="demo">
+          <picture>
+            <source srcset="media/selera-still.webp" media="(prefers-reduced-motion: reduce)">
+            <img src="media/selera.webp" width="800" height="500" loading="lazy"
+              alt="A tour of Selera: signing in, browsing a stall menu, checking out, live order tracking with a pickup code, and the seller's kitchen board">
+          </picture>
+        </figure>
         <h3>Selera</h3>
         <p class="context">Food Ordering System, 2026</p>
-        <p>Android and web app from one Flutter codebase. Students order and track live, sellers run a kitchen board and menus</p>
-        <p>Built from UI/UX wireframes design to deployment, with tested Realtime Database. Developed this a final year project.</p>
+        <p>An Android and web app built from one Flutter codebase. Students order and track their food live, and sellers
+          run a kitchen board and manage their menus.</p>
+        <p>My final year project. I took it from UI/UX wireframes through to deployment, including testing the Realtime
+          Database.</p>
         <p class="view"><a target="_blank" rel="noopener" href="https://majorfrieza.github.io/selera/">View</a>
         </p>
         <ul class="stack">
@@ -116,9 +114,38 @@
         </ul>
       </article>
 
+      <article class="project featured">
+        <figure class="demo">
+          <picture>
+            <source srcset="media/folio-still.webp" media="(prefers-reduced-motion: reduce)">
+            <img src="media/folio.webp" width="800" height="500" loading="lazy"
+              alt="A tour of FOLIO: the demo overview, moving a card on the Kanban board, adding an application, and an AI CV match">
+          </picture>
+        </figure>
+        <h3>FOLIO</h3>
+        <p class="context">Personal project for exploring tech stacks, 2026</p>
+        <p>A web app for keeping track of job applications. You log in, add applications and move them across a Kanban
+          board as their status changes. The Gemini API generates an AI summary for each application.</p>
+        <p>The REST API endpoints check who is logged in and only return that user's applications. Deployed on Render.
+        </p>
+        <p class="view"><a target="_blank" rel="noopener"
+            href="https://ai-powered-job-application-tracker-ggdf.onrender.com/">View</a> <span class="note">(free
+            hosting, so it may take a moment to wake up)</span></p>
+        <ul class="stack">
+          <li>Django</li>
+          <li>MongoDB Atlas</li>
+          <li>Gemini API</li>
+          <li>Render</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>More projects</h2>
+
       <article class="project">
         <h3>MAMS</h3>
-        <p class="context">Mobile App Android for MTECH Sdn Bhd, 2026</p>
+        <p class="context">Android app for MTECH Sdn Bhd, 2026</p>
         <p>A staff attendance and management app. Staff check in with face recognition, late arrivals are flagged
           automatically from working hours, and there are leave requests and an admin panel. Built in Flutter as a team.
         </p>
@@ -173,7 +200,6 @@
     <section>
       <h2>What I work with</h2>
       <div class="skills">
-        <p>I'm currently exploring and learning the technologies below, and I plan to add more over time.</p>
         <h3>Languages</h3>
         <img src="https://skillicons.dev/icons?i=python,dart,js,java,c,cpp,html,css&theme=light" width="442"
           height="48" loading="lazy" alt="Python, Dart, JavaScript, Java, C, C++, HTML, CSS">
@@ -185,7 +211,7 @@
           width="442" height="48" loading="lazy"
           alt="Firebase, MongoDB, PostgreSQL, MySQL, Docker, Git, GitHub, VS Code">
       </div>
-      <p>I speak English and Bahasa Malaysia</p>
+      <p>I speak English and Bahasa Malaysia.</p>
     </section>
 
     <section class="contact">
@@ -194,8 +220,6 @@
           href="mailto:hafizhazmi.kassim@gmail.com">hafizhazmi.kassim@gmail.com</a></p>
     </section>
   </main>
-
-  <footer>Made in Kuching, usually late at night.</footer>
 
 </body>
 
