@@ -14,7 +14,92 @@
 }
 
 html {
-    background: var(--paper)
+    background: var(--paper);
+    scroll-behavior: smooth
+}
+
+main section[id],
+.hero {
+    scroll-margin-top: 4.5rem
+}
+
+/* Top menu bar */
+.topnav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(245, 242, 236, .88);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--rule);
+}
+
+.topnav-inner {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 3.5rem;
+}
+
+.topnav .brand {
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -.01em
+}
+
+.topnav ul {
+    display: flex;
+    gap: .25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none
+}
+
+.topnav ul::-webkit-scrollbar {
+    display: none
+}
+
+.topnav ul a {
+    display: block;
+    padding: .35rem .75rem;
+    border-radius: 999px;
+    color: var(--soft);
+    text-decoration: none;
+    font-size: .92rem;
+    white-space: nowrap;
+    transition: background-color .2s, color .2s
+}
+
+.topnav ul a:hover {
+    color: var(--ink);
+    background: rgba(77, 106, 128, .08)
+}
+
+.topnav ul a[aria-current] {
+    color: var(--sea-deep);
+    background: rgba(77, 106, 128, .14)
+}
+
+@media (max-width:560px) {
+    .topnav .brand {
+        display: none
+    }
+
+    .topnav-inner {
+        padding: 0 .75rem
+    }
+
+    .topnav ul a {
+        padding: .35rem .6rem;
+        font-size: .88rem
+    }
 }
 
 body {
@@ -150,7 +235,19 @@ p {
 }
 
 .project {
-    margin: 0 0 2.5rem
+    --pad: 1.5rem;
+    margin: 0 0 1.25rem;
+    padding: var(--pad);
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(34, 37, 42, .04);
+    transition: box-shadow .2s, border-color .2s
+}
+
+.project:hover {
+    border-color: #d5cfc3;
+    box-shadow: 0 1px 2px rgba(34, 37, 42, .05), 0 12px 30px rgba(34, 37, 42, .08)
 }
 
 .project:last-child {
@@ -196,16 +293,18 @@ p {
 }
 
 .featured {
-    margin-bottom: 3.5rem
+    padding-top: 0;
+    overflow: hidden
+}
+
+.featured h3:first-child {
+    margin-top: var(--pad)
 }
 
 .demo {
-    margin: 0 0 1.25rem;
-    border-radius: 10px;
-    overflow: hidden;
-    background: var(--card);
-    border: 1px solid var(--rule);
-    box-shadow: 0 1px 2px rgba(34, 37, 42, .05), 0 14px 36px rgba(34, 37, 42, .10);
+    margin: 0 calc(-1 * var(--pad)) 1.25rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule)
 }
 
 .demo img {
@@ -258,7 +357,70 @@ footer {
     }
 }
 
+@media (max-width:560px) {
+    .hero {
+        padding: 2rem 1rem 2.5rem;
+        gap: 2rem
+    }
+
+    .lede {
+        font-size: 1.15rem
+    }
+
+    main {
+        padding: .5rem 1rem 4rem
+    }
+
+    footer {
+        padding: 0 1rem 2.5rem
+    }
+
+    section {
+        padding: 2rem 0
+    }
+
+    .project {
+        --pad: 1.1rem;
+        border-radius: 10px
+    }
+
+    .project h3 {
+        font-size: 1.15rem
+    }
+
+    .contact p {
+        font-size: 1rem;
+        overflow-wrap: anywhere
+    }
+
+    .links a {
+        padding: .6rem 1rem
+    }
+}
+
+@media (max-width:420px) {
+    .topnav ul {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0
+    }
+
+    .topnav ul a {
+        padding: .45rem .5rem;
+        font-size: .84rem
+    }
+}
+
 @media (prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto
+    }
+
+    .project,
+    .topnav ul a {
+        transition: none
+    }
+
     .links a {
         transition: none
     }

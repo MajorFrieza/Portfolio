@@ -27,7 +27,19 @@
 </head>
 
 <body>
-  <header class="hero">
+  <nav class="topnav" aria-label="Sections">
+    <div class="topnav-inner">
+      <a class="brand" href="#top">Hafizh</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero" id="top">
     <div>
       <h1>Hafizh Armansyah</h1>
       <p class="fullname">Hafizh Armansyah Bin Mohamad Azmi</p>
@@ -48,7 +60,7 @@
   </header>
 
   <main>
-    <section>
+    <section id="about">
       <h2>About</h2>
       <div class="about">
         <div>
@@ -66,7 +78,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="projects">
       <h2>Featured projects</h2>
 
       <article class="project featured">
@@ -140,7 +152,7 @@
       </article>
     </section>
 
-    <section>
+    <section id="more-projects">
       <h2>More projects</h2>
 
       <article class="project">
@@ -176,20 +188,18 @@
       </article>
     </section>
 
-    <section>
+    <section id="experience">
       <h2>Experience</h2>
       <article class="project">
-        <h3>Protégé Data Analyst, Deputy Vice-Chancellor (Student Affairs and Alumni) Office, UNIMAS</h3>
-        <p class="context">9 November 2026 to 8 July 2027, through Maltimur Aktif Unggul JV Sdn Bhd</p>
-        <p>I am a participant in the PROTEGE programme, attached to the Pejabat Timbalan Naib Canselor (Hal Ehwal
-          Pelajar dan Alumni), the Deputy Vice-Chancellor (Student Affairs and Alumni) Office, at Universiti Malaysia
-          Sarawak, where the Deputy Vice-Chancellor appointed me as a data analyst. I work on data analysis and
+        <h3>Data Analyst, Chancellory office University Malaysia Sarawak</h3>
+        <p class="context">Protégé, November 2026 to July 2027</p>
+        <p>I am a participant in the PROTEGE programme through Maltimur Aktif Unggul JV Sdn Bhd, attached to the Deputy Vice-Chancellor Office where the Deputy Vice-Chancellor (Student Affairs and Alumni) appointed me as a data analyst under his supervision. I work on data analysis and
           reporting, built the CCTV people counter for the Sports Centre, and built a student financial aid application
-          on UNIMAS's REKA App Builder. I am also designing a printed activities report booklet for the office.</p>
+          on UNIMAS's REKA App Builder. I am also involved in contributing to the publication of activities report booklet for the office. Looking forward for more opportunities to contribute and grow in this field.</p>
       </article>
       <article class="project">
-        <h3>Mutiara Technology Centre</h3>
-        <p class="context">Operation Executive and System Analyst internship, March to September 2025</p>
+        <h3>Operation Executive & System Analyst, Mutiara Technology Centre Sdn Bhd</h3>
+        <p class="context">Internship, March to September 2025</p>
         <p>I tested the company's live websites, including a Sarawak NGO site, Kuching City FC's site and some client
           projects, and wrote the user manuals for staff and clients. I sat in on client meetings with the CEO about an
           attendance management system. I also went to Miri on my own to help run a training programme for government
@@ -197,7 +207,7 @@
       </article>
     </section>
 
-    <section>
+    <section id="skills">
       <h2>What I work with</h2>
       <div class="skills">
         <h3>Languages</h3>
@@ -214,13 +224,31 @@
       <p>I speak English and Bahasa Malaysia.</p>
     </section>
 
-    <section class="contact">
+    <section id="contact" class="contact">
       <h2>Get in touch</h2>
       <p>The quickest way to reach me is email: <a
           href="mailto:hafizhazmi.kassim@gmail.com">hafizhazmi.kassim@gmail.com</a></p>
     </section>
   </main>
 
+  <script>
+    (function () {
+      var links = document.querySelectorAll('.topnav ul a');
+      var map = {};
+      links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+      map['more-projects'] = map['projects'];
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          links.forEach(function (a) { a.removeAttribute('aria-current'); });
+          var a = map[e.target.id];
+          if (a) a.setAttribute('aria-current', 'true');
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      document.querySelectorAll('main section[id]').forEach(function (s) { io.observe(s); });
+    })();
+  </script>
 </body>
 
 </html>
