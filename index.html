@@ -82,25 +82,36 @@
       <h2>Featured projects</h2>
 
       <article class="project featured">
-        <!-- Add the CCTV media here once you have it, e.g.:
         <figure class="demo">
-          <img src="media/cctv.webp" width="960" height="600" loading="lazy"
-            alt="CCTV People Counter dashboard showing entries, exits and busiest hours">
+          <picture>
+            <source srcset="media/cctv-still.webp" media="(prefers-reduced-motion: reduce)">
+            <img src="media/cctv.webp" width="720" height="428" loading="lazy"
+              alt="A tour of Presence Counter: the dashboard with people inside and busy hours, a camera watched live with people boxed, all cameras live at once, video playback with jumps between crossings, and drawing a counting line">
+          </picture>
         </figure>
-        -->
-        <h3>CCTV People Counter</h3>
-        <p class="context">Built for the Director of the UNIMAS Sports Centre, 2026</p>
-        <p>A system that counts how many people enter and leave a place using CCTV. You draw a line across the camera
-          view, and every time someone crosses it the system saves the camera, direction and time to a database. No
-          images or video are stored.</p>
-        <p>A web dashboard shows entries, exits and the busiest hours, and can export reports to Excel. Admins manage
-          cameras and users, and viewers can only look. It runs in Docker with PostgreSQL.</p>
+        <h3>Presence Counter</h3>
+        <p class="context">People counting from CCTV, built for the UNIMAS Sports Centre, 2026</p>
+        <p>A prototype that watches the Sports Centre's existing CCTV cameras and counts people walking in and out
+          across a line drawn on each camera. The dashboard shows how many people are inside each venue right now, the
+          busiest hours and a weekday heatmap, and warns when a venue is nearly full or a camera stops working.</p>
+        <p>People are detected with YOLO11 and followed from frame to frame with ByteTrack. Each crossing is saved as
+          one small database record, and no video or faces are stored. Reports download as PDF or Excel, and the whole
+          system runs on a campus server with Docker Compose.</p>
+        <p class="note">The code is private because it was built for UNIMAS.</p>
         <ul class="stack">
           <li>Python</li>
           <li>Django</li>
-          <li>YOLO</li>
+          <li>YOLO11</li>
+          <li>OpenCV</li>
           <li>PostgreSQL</li>
           <li>Docker</li>
+        </ul>
+        <ul class="gallery" aria-label="Presence Counter screenshots">
+          <li><a href="media/shots/cctv-dashboard.webp" data-caption="Presence Counter: Dashboard"><img src="media/shots/cctv-dashboard-thumb.webp" width="480" height="300" loading="lazy" alt="Dashboard with people inside against the venue limit, busy hours and a weekday heatmap"><span>Dashboard</span></a></li>
+          <li><a href="media/shots/cctv-live-wall.webp" data-caption="Presence Counter: All cameras live"><img src="media/shots/cctv-live-wall-thumb.webp" width="480" height="300" loading="lazy" alt="Three live camera tiles with people boxed"><span>All cameras live</span></a></li>
+          <li><a href="media/shots/cctv-camera-setup.webp" data-caption="Presence Counter: Drawing the counting line"><img src="media/shots/cctv-camera-setup-thumb.webp" width="480" height="300" loading="lazy" alt="Camera setup page with a counting line drawn on a snapshot"><span>Drawing the counting line</span></a></li>
+          <li><a href="media/shots/cctv-pdf-report.webp" data-caption="Presence Counter: PDF report"><img src="media/shots/cctv-pdf-report-thumb.webp" width="480" height="300" loading="lazy" alt="First page of a PDF visitor report with number tiles and charts"><span>PDF report</span></a></li>
+          <li><a href="media/shots/cctv-phones.webp" data-caption="Presence Counter: On a phone"><img src="media/shots/cctv-phones-thumb.webp" width="480" height="300" loading="lazy" alt="Phone screens of the dashboard, a chart, a live camera and video playback"><span>On a phone</span></a></li>
         </ul>
       </article>
 
@@ -113,16 +124,27 @@
           </picture>
         </figure>
         <h3>Selera</h3>
-        <p class="context">Food Ordering System, 2026</p>
-        <p>An Android and web app built from one Flutter codebase. Students order and track their food live, and sellers
-          run a kitchen board and manage their menus.</p>
-        <p>My final year project. I took it from UI/UX wireframes through to deployment, including testing the Realtime
-          Database.</p>
-        <p class="view"><a target="_blank" rel="noopener" href="https://majorfrieza.github.io/selera/">View</a>
-        </p>
+        <p class="context">Final year project, UNIMAS, 2026</p>
+        <p>Campus food pickup for UNIMAS. Students and staff order from campus stalls ahead of time, pay with the
+          stall's own QR code, and follow the order live until it is ready, with a short pickup code to show at the
+          counter. Sellers get a live order board and manage their own menus, and customers can rate their orders.</p>
+        <p>One Flutter codebase runs on Android and the web. I took it from UI/UX wireframes through to deployment,
+          with the Realtime Database security rules tested on the Firebase emulator. Formerly called UNIMAS FoodHub.</p>
+        <p class="view"><a target="_blank" rel="noopener" href="https://majorfrieza.github.io/selera/">Live demo</a>
+          <span class="note">(tap Demo customer or Demo seller, no sign-up needed)</span> &middot; <a target="_blank"
+            rel="noopener" href="https://github.com/MajorFrieza/selera">Code</a></p>
         <ul class="stack">
           <li>Flutter</li>
+          <li>Dart</li>
           <li>Firebase</li>
+          <li>GitHub Actions</li>
+        </ul>
+        <ul class="gallery" aria-label="Selera screenshots">
+          <li><a href="media/shots/selera-home.webp" data-caption="Selera: Customer home"><img src="media/shots/selera-home-thumb.webp" width="480" height="300" loading="lazy" alt="Customer home screen with a banner, cuisine filters and popular dishes"><span>Customer home</span></a></li>
+          <li><a href="media/shots/selera-tracking.webp" data-caption="Selera: Live order tracking"><img src="media/shots/selera-tracking-thumb.webp" width="480" height="300" loading="lazy" alt="Order tracking page with a pickup code and live status steps"><span>Live order tracking</span></a></li>
+          <li><a href="media/shots/selera-seller-orders.webp" data-caption="Selera: Seller order board"><img src="media/shots/selera-seller-orders-thumb.webp" width="480" height="300" loading="lazy" alt="Seller orders in New, In the kitchen and Ready for pickup columns"><span>Seller order board</span></a></li>
+          <li><a href="media/shots/selera-seller-dashboard.webp" data-caption="Selera: Seller dashboard"><img src="media/shots/selera-seller-dashboard-thumb.webp" width="480" height="300" loading="lazy" alt="Seller dashboard with today&#x27;s orders, revenue and rating"><span>Seller dashboard</span></a></li>
+          <li><a href="media/shots/selera-phones.webp" data-caption="Selera: On a phone"><img src="media/shots/selera-phones-thumb.webp" width="480" height="300" loading="lazy" alt="Five phone screens of Selera"><span>On a phone</span></a></li>
         </ul>
       </article>
 
@@ -131,23 +153,34 @@
           <picture>
             <source srcset="media/folio-still.webp" media="(prefers-reduced-motion: reduce)">
             <img src="media/folio.webp" width="800" height="500" loading="lazy"
-              alt="A tour of FOLIO: the demo overview, moving a card on the Kanban board, adding an application, and an AI CV match">
+              alt="A tour of Folio: the demo overview, moving a card on the Kanban board, adding an application, and an AI CV match">
           </picture>
         </figure>
-        <h3>FOLIO</h3>
-        <p class="context">Personal project for exploring tech stacks, 2026</p>
-        <p>A web app for keeping track of job applications. You log in, add applications and move them across a Kanban
-          board as their status changes. The Gemini API generates an AI summary for each application.</p>
-        <p>The REST API endpoints check who is logged in and only return that user's applications. Deployed on Render.
-        </p>
+        <h3>Folio</h3>
+        <p class="context">Personal project, 2026</p>
+        <p>A job application tracker. Paste a job link and it fills in the application for you, then track it on a
+          Kanban board from Applied to Offer. Add your CV and the Gemini API compares it with the job, quoting the
+          parts of your CV that match and listing what is missing.</p>
+        <p>Every detail the AI pulls from a job page is checked against the page text before it is used, and each
+          user only sees their own applications through the REST API.</p>
         <p class="view"><a target="_blank" rel="noopener"
-            href="https://ai-powered-job-application-tracker-ggdf.onrender.com/">View</a> <span class="note">(free
-            hosting, so it may take a moment to wake up)</span></p>
+            href="https://ai-powered-job-application-tracker-ggdf.onrender.com/">Live demo</a> <span
+            class="note">(click Try the demo, no sign-up needed; free hosting, so the first visit can take up to a
+            minute)</span> &middot; <a target="_blank" rel="noopener"
+            href="https://github.com/MajorFrieza/ai-powered-job-application-tracker">Code</a></p>
         <ul class="stack">
           <li>Django</li>
-          <li>MongoDB Atlas</li>
+          <li>Django REST Framework</li>
+          <li>MongoDB</li>
           <li>Gemini API</li>
           <li>Render</li>
+        </ul>
+        <ul class="gallery" aria-label="Folio screenshots">
+          <li><a href="media/shots/folio-dashboard.webp" data-caption="Folio: Overview"><img src="media/shots/folio-dashboard-thumb.webp" width="480" height="300" loading="lazy" alt="Overview page with status counts and latest applications"><span>Overview</span></a></li>
+          <li><a href="media/shots/folio-board.webp" data-caption="Folio: Kanban board"><img src="media/shots/folio-board-thumb.webp" width="480" height="300" loading="lazy" alt="Kanban board with applications in four status columns"><span>Kanban board</span></a></li>
+          <li><a href="media/shots/folio-add-dialog.webp" data-caption="Folio: Autofill from a job link"><img src="media/shots/folio-add-dialog-thumb.webp" width="480" height="300" loading="lazy" alt="New application dialog with the autofill box"><span>Autofill from a job link</span></a></li>
+          <li><a href="media/shots/folio-analysis.webp" data-caption="Folio: Job description analysis"><img src="media/shots/folio-analysis-thumb.webp" width="480" height="300" loading="lazy" alt="Job description analysis with summary, skills and things to note"><span>Job description analysis</span></a></li>
+          <li><a href="media/shots/folio-cv-match.webp" data-caption="Folio: CV match"><img src="media/shots/folio-cv-match-thumb.webp" width="480" height="300" loading="lazy" alt="CV match with a fit summary, quoted evidence and missing requirements"><span>CV match</span></a></li>
         </ul>
       </article>
     </section>
@@ -155,16 +188,51 @@
     <section id="more-projects">
       <h2>More projects</h2>
 
-      <article class="project">
+      <article class="project featured">
+        <figure class="demo">
+          <picture>
+            <source srcset="media/mams-still.webp" media="(prefers-reduced-motion: reduce)">
+            <img src="media/mams.webp" width="800" height="500" loading="lazy"
+              alt="A tour of MAMS: signing in, the staff clock in screen, leave, profile, the admin overview, leave approvals, marking attendance and the staff list">
+          </picture>
+        </figure>
         <h3>MAMS</h3>
         <p class="context">Android app for MTECH Sdn Bhd, 2026</p>
-        <p>A staff attendance and management app. Staff check in with face recognition, late arrivals are flagged
-          automatically from working hours, and there are leave requests and an admin panel. Built in Flutter as a team.
-        </p>
-        <p class="view"><a target="_blank" rel="noopener" href="https://github.com/MajorFrieza/MAMS">View</a></p>
+        <p>A staff attendance app. Staff check in and out with a face scan, and only within 150 m of the office. Late
+          check-ins are flagged automatically, staff apply for leave with an optional medical certificate, and admins
+          see the day's attendance live and approve leave. Runs on Android and the web from one Flutter codebase.</p>
+        <p class="view"><a target="_blank" rel="noopener" href="https://majorfrieza.github.io/MAMS/">Live demo</a>
+          <span class="note">(tap Demo staff or Demo admin)</span> &middot; <a target="_blank" rel="noopener"
+            href="https://github.com/MajorFrieza/MAMS">Code</a></p>
         <ul class="stack">
           <li>Flutter</li>
           <li>Dart</li>
+          <li>Firebase</li>
+          <li>Google ML Kit</li>
+        </ul>
+        <ul class="gallery" aria-label="MAMS screenshots">
+          <li><a href="media/shots/mams-staff-clock.webp" data-caption="MAMS: Clock in"><img src="media/shots/mams-staff-clock-thumb.webp" width="480" height="300" loading="lazy" alt="Staff clock in screen with today&#x27;s status and recent attendance"><span>Clock in</span></a></li>
+          <li><a href="media/shots/mams-staff-leave.webp" data-caption="MAMS: Leave"><img src="media/shots/mams-staff-leave-thumb.webp" width="480" height="300" loading="lazy" alt="Leave page with balances and past requests"><span>Leave</span></a></li>
+          <li><a href="media/shots/mams-admin-overview.webp" data-caption="MAMS: Attendance overview"><img src="media/shots/mams-admin-overview-thumb.webp" width="480" height="300" loading="lazy" alt="Admin overview with today&#x27;s numbers and live check-ins"><span>Attendance overview</span></a></li>
+          <li><a href="media/shots/mams-admin-approvals.webp" data-caption="MAMS: Leave approvals"><img src="media/shots/mams-admin-approvals-thumb.webp" width="480" height="300" loading="lazy" alt="Leave approvals with dates, reason and balance after approval"><span>Leave approvals</span></a></li>
+          <li><a href="media/shots/mams-phones.webp" data-caption="MAMS: On a phone"><img src="media/shots/mams-phones-thumb.webp" width="480" height="300" loading="lazy" alt="Phone screens of MAMS for staff and admins"><span>On a phone</span></a></li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <h3>Paan Barbershop</h3>
+        <p class="context">Team project, in progress, 2026</p>
+        <p>An online booking system for a small barbershop, replacing the paid Setmore app. Customers open the shop's
+          link from WhatsApp and pick a barber, day and time in a few taps, all in casual Bahasa Melayu. The barbers
+          keep online bookings and walk-ins in one calendar, so a slot is never given out twice.</p>
+        <p>I am building the customer booking flow: choosing a day and time, the booking details form and the
+          receipt.</p>
+        <ul class="stack">
+          <li>Next.js</li>
+          <li>React</li>
+          <li>TypeScript</li>
+          <li>Supabase</li>
+          <li>Vercel</li>
         </ul>
       </article>
 
@@ -177,8 +245,8 @@
         <p>You can simulate an impact (blast radius, crater, tsunami and seismic effects), and it uses an LLM to write a
           short summary and a PDF report for emergency planning. There is also a mode where you click any spot on the
           map and launch an asteroid at it, to help people understand planetary defence.</p>
-        <p class="view"><a target="_blank" rel="noopener" href="https://meteorshield-sarawak.streamlit.app/">View</a>
-        </p>
+        <p class="view"><a target="_blank" rel="noopener" href="https://meteorshield-sarawak.streamlit.app/">Live
+            demo</a></p>
         <ul class="stack">
           <li>Python</li>
           <li>Streamlit</li>
@@ -194,7 +262,7 @@
         <h3>Data Analyst, Chancellory office University Malaysia Sarawak</h3>
         <p class="context">Protégé, November 2026 to July 2027</p>
         <p>I am a participant in the PROTEGE programme through Maltimur Aktif Unggul JV Sdn Bhd, attached to the Deputy Vice-Chancellor Office where the Deputy Vice-Chancellor (Student Affairs and Alumni) appointed me as a data analyst under his supervision. I work on data analysis and
-          reporting, built the CCTV people counter for the Sports Centre, and built a student financial aid application
+          reporting, built Presence Counter, a CCTV people counting system for the Sports Centre, and built a student financial aid application
           on UNIMAS's REKA App Builder. I am also involved in contributing to the publication of activities report booklet for the office. Looking forward for more opportunities to contribute and grow in this field.</p>
       </article>
       <article class="project">
@@ -211,15 +279,39 @@
       <h2>What I work with</h2>
       <div class="skills">
         <h3>Languages</h3>
-        <img src="https://skillicons.dev/icons?i=python,dart,js,java,c,cpp,html,css&theme=light" width="442"
-          height="48" loading="lazy" alt="Python, Dart, JavaScript, Java, C, C++, HTML, CSS">
-        <h3>Frameworks</h3>
-        <img src="https://skillicons.dev/icons?i=flutter,django,bootstrap&theme=light" width="160" height="48"
-          loading="lazy" alt="Flutter, Django, Bootstrap">
-        <h3>Data and tools</h3>
-        <img src="https://skillicons.dev/icons?i=firebase,mongodb,postgres,mysql,docker,git,github,vscode&theme=light"
-          width="442" height="48" loading="lazy"
-          alt="Firebase, MongoDB, PostgreSQL, MySQL, Docker, Git, GitHub, VS Code">
+        <div class="icons">
+          <img src="https://skillicons.dev/icons?i=python,dart,ts,js,java,c,cpp,html,css&theme=dark" width="498"
+            height="48" loading="lazy" alt="Python, Dart, TypeScript, JavaScript, Java, C, C++, HTML, CSS">
+        </div>
+        <h3>Mobile and web</h3>
+        <div class="icons">
+          <img src="https://skillicons.dev/icons?i=flutter,nextjs,react,django,bootstrap&theme=dark" width="273"
+            height="48" loading="lazy" alt="Flutter, Next.js, React, Django, Bootstrap">
+          <img src="media/icons/drf.svg" width="48" height="48" loading="lazy" alt="Django REST Framework"
+            title="Django REST Framework">
+        </div>
+        <h3>AI and computer vision</h3>
+        <div class="icons">
+          <img src="https://skillicons.dev/icons?i=pytorch,opencv&theme=dark" width="104" height="48" loading="lazy"
+            alt="PyTorch, OpenCV">
+          <img src="media/icons/yolo.svg" width="48" height="48" loading="lazy" alt="YOLO (Ultralytics)"
+            title="YOLO (Ultralytics)">
+          <img src="media/icons/mlkit.svg" width="48" height="48" loading="lazy" alt="Google ML Kit"
+            title="Google ML Kit">
+          <img src="media/icons/gemini.svg" width="48" height="48" loading="lazy" alt="Gemini API" title="Gemini API">
+        </div>
+        <h3>Databases</h3>
+        <div class="icons">
+          <img src="https://skillicons.dev/icons?i=supabase,firebase,postgres,mongodb&theme=dark" width="217"
+            height="48" loading="lazy" alt="Supabase, Firebase, PostgreSQL, MongoDB">
+        </div>
+        <h3>Deployment, testing and tools</h3>
+        <div class="icons">
+          <img src="https://skillicons.dev/icons?i=docker,githubactions,vercel,git,github,vscode&theme=dark"
+            width="329" height="48" loading="lazy" alt="Docker, GitHub Actions, Vercel, Git, GitHub, VS Code">
+          <img src="media/icons/render.svg" width="48" height="48" loading="lazy" alt="Render" title="Render">
+          <img src="media/icons/pytest.svg" width="48" height="48" loading="lazy" alt="pytest" title="pytest">
+        </div>
       </div>
       <p>I speak English and Bahasa Malaysia.</p>
     </section>

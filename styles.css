@@ -327,6 +327,127 @@ p {
     margin-top: 0
 }
 
+/* Screenshot strip */
+.gallery {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(10rem, 42%);
+    gap: .75rem;
+    margin: 1.25rem calc(-1 * var(--pad)) 0;
+    padding: 0 var(--pad) .5rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--pad);
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule) transparent
+}
+
+.gallery li {
+    scroll-snap-align: start
+}
+
+.gallery a {
+    display: block;
+    color: var(--soft);
+    text-decoration: none;
+    font-size: .82rem;
+    line-height: 1.4
+}
+
+.gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    transition: border-color .2s, transform .2s
+}
+
+.gallery a:hover img {
+    border-color: var(--sea);
+    transform: translateY(-2px)
+}
+
+.gallery a:hover span {
+    color: var(--sea)
+}
+
+.gallery span {
+    display: block;
+    margin-top: .4rem
+}
+
+@media (max-width:560px) {
+    .gallery {
+        grid-auto-columns: 72%
+    }
+}
+
+/* Full-size screenshot viewer */
+.lightbox {
+    width: min(96vw, 72rem);
+    max-height: 94vh;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: var(--card);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .35)
+}
+
+.lightbox::backdrop {
+    background: rgba(20, 22, 25, .78)
+}
+
+.lightbox img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(94vh - 3.5rem);
+    object-fit: contain;
+    background: var(--paper)
+}
+
+.lightbox .bar {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .55rem .75rem;
+    font-size: .9rem;
+    color: var(--soft)
+}
+
+.lightbox .bar p {
+    margin: 0 auto 0 .25rem
+}
+
+.lightbox button {
+    font: inherit;
+    font-size: .9rem;
+    padding: .35rem .8rem;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer
+}
+
+.lightbox button:hover {
+    border-color: var(--sea);
+    color: var(--sea)
+}
+
+.skills .icons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px
+}
+
 .skills img {
     display: block;
     max-width: 100%;
@@ -417,7 +538,8 @@ footer {
     }
 
     .project,
-    .topnav ul a {
+    .topnav ul a,
+    .gallery img {
         transition: none
     }
 
