@@ -283,6 +283,21 @@ p {
     border: 1px solid rgba(77, 106, 128, .2);
 }
 
+.stack li[style] {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem
+}
+
+.stack li[style]::before {
+    content: "";
+    flex: none;
+    width: .85rem;
+    height: .85rem;
+    background: var(--icon) center / contain no-repeat;
+    opacity: .85
+}
+
 .view {
     font-size: .95rem
 }
