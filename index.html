@@ -18,55 +18,107 @@
   <meta property="og:image:alt" content="Black and white photo of Hafizh Armansyah looking out a window over the sea">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,600;1,7..72,400&display=swap"
-    rel="stylesheet">
+  <meta name="theme-color" content="#000000">
+  <script>
+    // Runs before the page is drawn, so the right theme shows immediately without a flash.
+    // Uses the saved choice if there is one, otherwise the visitor's system setting.
+    (function () {
+      var root = document.documentElement, theme = null;
+      root.classList.add('js');
+      try { theme = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      root.setAttribute('data-theme', theme);
+      // Opened on another section, such as #projects: don't flash the Introduction first.
+      if (location.hash && location.hash !== '#introduction') root.classList.add('deep-link');
+    })();
+  </script>
   <link rel="stylesheet" href="./styles.css">
 </head>
 
 <body>
-  <nav class="topnav" aria-label="Sections">
-    <div class="topnav-inner">
-      <a class="brand" href="#top">Hafizh</a>
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+  <a class="skip" href="#introduction">Skip to content</a>
+
+  <header class="topbar">
+    <button class="icon-button menu-button needs-js" type="button" aria-label="Open sections menu" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="#introduction">Hafizh</a>
+
+    <div class="tools">
+      <button class="search-button needs-js" type="button" aria-haspopup="dialog" aria-label="Search sections">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <span>Search sections</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <span class="clock needs-js" title="Time in Malaysia">
+        <span class="dot" aria-hidden="true"></span>
+        <time><span class="hm">--:--</span><span class="sec">:--</span></time>
+        <abbr title="Malaysia Time">MYT</abbr>
+      </span>
+      <button class="icon-button music-button needs-js" type="button" aria-pressed="false" aria-label="Play music" title="Play music">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="slash" d="M4 3l17 18"/></svg>
+      </button>
+      <button class="icon-button theme-button needs-js" type="button" aria-label="Switch theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="icon-button" target="_blank" rel="noopener" href="https://github.com/MajorFrieza" aria-label="GitHub" title="GitHub">
+        <svg class="filled" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
     </div>
+  </header>
+
+  <div class="layout">
+  <nav class="sidebar" id="sidebar" aria-labelledby="sidebar-title">
+    <p class="sidebar-title" id="sidebar-title">Sections</p>
+    <ul>
+      <li><a href="#introduction">Introduction</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </nav>
-  <header class="hero" id="top">
-    <div>
-      <h1>Hafizh Armansyah</h1>
-      <p class="fullname">Hafizh Armansyah Bin Mohamad Azmi</p>
-      <p class="lede">Software engineering graduate from Kuching, Sarawak. I build mobile apps, web apps and tools that
+  <div class="drawer-shade" hidden></div>
+
+  <main>
+  <section class="hero is-active" id="introduction" aria-label="Introduction">
+    <!-- The particle wave is drawn into this canvas by hero.js. Without it, the background is plain. -->
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <div class="terminal">
+        <h1 style="--i:0">Hafizh Armansyah</h1>
+        <p class="fullname" style="--i:1">Hafizh Armansyah Bin Mohamad Azmi</p>
+        <p class="lede" style="--i:2">Software engineering graduate from Kuching, Sarawak. I build mobile apps, web apps and tools that
         put AI to real use.</p>
-      <ul class="links">
+      <ul class="links" style="--i:3">
         <li><a class="primary" href="mailto:hafizhazmi.kassim@gmail.com">Email me</a></li>
         <li><a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1A7P4MQXiDvpVzc6Uu7HzwD3x4Tr8Y4HM/view?usp=drive_link">Resume (PDF)</a></li>
         <li><a target="_blank" rel="noopener" href="https://github.com/MajorFrieza">GitHub</a></li>
         <li><a target="_blank" rel="noopener" href="https://linkedin.com/in/hafizh-armansyah-777892214">LinkedIn</a>
         </li>
       </ul>
+      </div>
     </div>
-    <figure class="portrait">
-      <img src="me.jpg" width="420" height="336"
-        alt="Black and white photo of Hafizh Armansyah looking out a window over the sea">
-    </figure>
-  </header>
+    <div class="pager">
+      <a class="next" href="#about" aria-label="Next section: About">About <span class="chevron" aria-hidden="true">&rsaquo;</span></a>
+    </div>
+  </section>
 
-  <main>
     <section id="about">
       <h2>About</h2>
       <div class="about">
+        <figure class="portrait">
+          <img src="me.jpg" width="420" height="336" loading="lazy"
+            alt="Black and white photo of Hafizh Armansyah looking out a window over the sea">
+        </figure>
         <div>
           <p>I finished my Software Engineering degree at UNIMAS in 2026. Right now I work as a Data Analyst at the
             UNIMAS Chancellery, in the Deputy Vice-Chancellor (Student Affairs and Alumni) Office. I am also looking for a
-            full-time software engineering and its related role.</p>
+            full-time software engineering or related role.</p>
           <p>Outside of coding, I am a Second Lieutenant in the Malaysian Armed Forces Reserve. I trained for three
             years in PALAPES, the university reserve officer programme, through UNIMAS's Reserve Officers' Training
             Unit. I was commissioned into the Army's Territorial Army Regiment on 13 September 2025 at the <a
@@ -76,12 +128,19 @@
             officers from 20 public universities.</p>
         </div>
       </div>
+      <div class="pager">
+        <a class="prev" href="#introduction" aria-label="Previous section: Introduction"><span class="chevron" aria-hidden="true">&lsaquo;</span> Introduction</a>
+        <a class="next" href="#projects" aria-label="Next section: Projects">Projects <span class="chevron" aria-hidden="true">&rsaquo;</span></a>
+      </div>
     </section>
 
     <section id="projects">
-      <h2>Featured projects</h2>
-
-      <article class="project featured">
+      <h2>Projects</h2>
+      <!-- script.js turns each write up below into a card, and opens it in a window from "Learn more".
+           Add data-featured to an <article> to make its card large, or remove it to make it small.
+           Large cards always come first. Two large cards fill the top row. -->
+      <div class="project-grid">
+      <article class="project has-demo" data-featured>
         <figure class="demo">
           <picture>
             <source srcset="media/cctv-still.webp" media="(prefers-reduced-motion: reduce)">
@@ -119,7 +178,7 @@
         </ul>
       </article>
 
-      <article class="project featured">
+      <article class="project has-demo" data-featured>
         <figure class="demo">
           <picture>
             <source srcset="media/selera-still.webp" media="(prefers-reduced-motion: reduce)">
@@ -135,7 +194,7 @@
         <p>One Flutter codebase runs on Android and the web. I took it from UI/UX wireframes through to deployment,
           with the Realtime Database security rules tested on the Firebase emulator. Formerly called UNIMAS FoodHub.</p>
         <p class="view"><a target="_blank" rel="noopener" href="https://majorfrieza.github.io/selera/">Live demo</a>
-          <span class="note">(tap Demo customer or Demo seller, no sign-up needed)</span>
+          <span class="note">(tap Demo customer or Demo seller, no sign-up needed)</span></p>
         <ul class="stack">
           <li style="--icon: url(media/icons/tags/flutter.svg)">Flutter</li>
           <li style="--icon: url(media/icons/tags/dart.svg)">Dart</li>
@@ -152,12 +211,12 @@
         </ul>
       </article>
 
-      <article class="project featured">
+      <article class="project has-demo">
         <figure class="demo">
           <picture>
             <source srcset="media/folio-still.webp" media="(prefers-reduced-motion: reduce)">
             <img src="media/folio.webp" width="800" height="500" loading="lazy"
-              alt="A tour of Folio: the demo overview, moving a card on the Kanban board, adding an application, and an AI CV match">
+              alt="A tour of Folio: the home page, the demo overview, moving a card on the Kanban board, filling in a new application from pasted job text, an AI CV match, and switching to light mode">
           </picture>
         </figure>
         <h3>Folio</h3>
@@ -170,7 +229,7 @@
         <p class="view"><a target="_blank" rel="noopener"
             href="https://ai-powered-job-application-tracker-ggdf.onrender.com/">Live demo</a> <span
             class="note">(click Try the demo, no sign-up needed; free hosting, so the first visit can take up to a
-            minute)</span> 
+            minute)</span></p>
         <ul class="stack">
           <li style="--icon: url(media/icons/tags/python.svg)">Python</li>
           <li style="--icon: url(media/icons/tags/django.svg)">Django</li>
@@ -190,17 +249,13 @@
           <li><a href="media/shots/folio-cv-match.webp" data-caption="Folio: CV match"><img src="media/shots/folio-cv-match-thumb.webp" width="480" height="300" loading="lazy" alt="CV match with a fit summary, quoted evidence and missing requirements"><span>CV match</span></a></li>
         </ul>
       </article>
-    </section>
 
-    <section id="more-projects">
-      <h2>More projects</h2>
-
-      <article class="project featured">
+      <article class="project has-demo">
         <figure class="demo">
           <picture>
             <source srcset="media/mams-still.webp" media="(prefers-reduced-motion: reduce)">
             <img src="media/mams.webp" width="800" height="500" loading="lazy"
-              alt="A tour of MAMS: signing in, the staff clock in screen, leave, profile, the admin overview, leave approvals, marking attendance and the staff list">
+              alt="A tour of MAMS: signing in, the staff clock in screen, the attendance calendar, leave, profile, the admin overview, the monthly report, leave approvals, a staff member&#x27;s calendar, marking attendance and the staff list">
           </picture>
         </figure>
         <h3>MAMS</h3>
@@ -208,7 +263,9 @@
         <p>A staff attendance app. Staff check in and out with a face scan, and only within 150 m of the office. Late
           check-ins are flagged automatically, staff apply for leave with an optional medical certificate, and admins
           see the day's attendance live and approve leave. Runs on Android and the web from one Flutter codebase.</p>
-        <p class="view"><a target="_blank" rel="noopener" href="https://majorfrieza.github.io/MAMS/">Live demo</a>
+        <p>Staff and admins can see each month on an attendance calendar, and admins can download a monthly report as a
+          PDF or spreadsheet. The app works in English and Bahasa Melayu, with light and dark mode.</p>
+        <p class="view"><a target="_blank" rel="noopener" href="https://majorfrieza.github.io/MAMS/">Live demo</a></p>
         <ul class="stack">
           <li style="--icon: url(media/icons/tags/flutter.svg)">Flutter</li>
           <li style="--icon: url(media/icons/tags/dart.svg)">Dart</li>
@@ -221,6 +278,8 @@
           <li><a href="media/shots/mams-staff-leave.webp" data-caption="MAMS: Leave"><img src="media/shots/mams-staff-leave-thumb.webp" width="480" height="300" loading="lazy" alt="Leave page with balances and past requests"><span>Leave</span></a></li>
           <li><a href="media/shots/mams-admin-overview.webp" data-caption="MAMS: Attendance overview"><img src="media/shots/mams-admin-overview-thumb.webp" width="480" height="300" loading="lazy" alt="Admin overview with today&#x27;s numbers and live check-ins"><span>Attendance overview</span></a></li>
           <li><a href="media/shots/mams-admin-approvals.webp" data-caption="MAMS: Leave approvals"><img src="media/shots/mams-admin-approvals-thumb.webp" width="480" height="300" loading="lazy" alt="Leave approvals with dates, reason and balance after approval"><span>Leave approvals</span></a></li>
+          <li><a href="media/shots/mams-staff-calendar.webp" data-caption="MAMS: Attendance calendar"><img src="media/shots/mams-staff-calendar-thumb.webp" width="480" height="300" loading="lazy" alt="Attendance calendar for December with on time, late and leave days coloured, the month&#x27;s totals and the details of a late day"><span>Attendance calendar</span></a></li>
+          <li><a href="media/shots/mams-monthly-report.webp" data-caption="MAMS: Monthly report"><img src="media/shots/mams-monthly-report-thumb.webp" width="480" height="300" loading="lazy" alt="Monthly report dialog with a month picker and buttons to download a PDF or spreadsheet"><span>Monthly report</span></a></li>
           <li><a href="media/shots/mams-phones.webp" data-caption="MAMS: On a phone"><img src="media/shots/mams-phones-thumb.webp" width="480" height="300" loading="lazy" alt="Phone screens of MAMS for staff and admins"><span>On a phone</span></a></li>
         </ul>
       </article>
@@ -264,16 +323,21 @@
           <li style="--icon: url(media/icons/tags/pandas.svg)">Pandas</li>
         </ul>
       </article>
+      </div>
+      <div class="pager">
+        <a class="prev" href="#about" aria-label="Previous section: About"><span class="chevron" aria-hidden="true">&lsaquo;</span> About</a>
+        <a class="next" href="#experience" aria-label="Next section: Experience">Experience <span class="chevron" aria-hidden="true">&rsaquo;</span></a>
+      </div>
     </section>
 
     <section id="experience">
       <h2>Experience</h2>
       <article class="project">
-        <h3>Data Analyst, Chancellory office University Malaysia Sarawak</h3>
+        <h3>Data Analyst, Chancellery office Universiti Malaysia Sarawak</h3>
         <p class="context">Protégé, November 2026 to July 2027</p>
         <p>I am a participant in the PROTEGE programme through Maltimur Aktif Unggul JV Sdn Bhd, attached to the Deputy Vice-Chancellor Office where the Deputy Vice-Chancellor (Student Affairs and Alumni) appointed me as a data analyst under his supervision. I work on data analysis and
           reporting, built Presence Counter, a CCTV people counting system for the Sports Centre, and built a student financial aid application
-          on UNIMAS's REKA App Builder. I am also involved in contributing to the publication of activities report booklet for the office. Looking forward for more opportunities to contribute and grow in this field.</p>
+          on UNIMAS's REKA App Builder. I also help put together the office's activities report booklet. I'm looking forward to more opportunities to contribute and grow in this field.</p>
       </article>
       <article class="project">
         <h3>Operation Executive & System Analyst, Mutiara Technology Centre Sdn Bhd</h3>
@@ -283,6 +347,10 @@
           attendance management system. I also went to Miri on my own to help run a training programme for government
           staff, and helped at a trainer led event in Bintulu.</p>
       </article>
+      <div class="pager">
+        <a class="prev" href="#projects" aria-label="Previous section: Projects"><span class="chevron" aria-hidden="true">&lsaquo;</span> Projects</a>
+        <a class="next" href="#skills" aria-label="Next section: Skills">Skills <span class="chevron" aria-hidden="true">&rsaquo;</span></a>
+      </div>
     </section>
 
     <section id="skills">
@@ -291,70 +359,95 @@
         <p>These are the tools I've actually used in my projects so far. I'm still learning and I'll keep adding to this list.</p>
         <h3>Languages</h3>
         <div class="icons">
-          <img src="media/icons/python.svg" width="48" height="48" loading="lazy" alt="Python" title="Python">
-          <img src="media/icons/dart.svg" width="48" height="48" loading="lazy" alt="Dart" title="Dart">
-          <img src="media/icons/ts.svg" width="48" height="48" loading="lazy" alt="TypeScript" title="TypeScript">
-          <img src="media/icons/js.svg" width="48" height="48" loading="lazy" alt="JavaScript" title="JavaScript">
-          <img src="media/icons/java.svg" width="48" height="48" loading="lazy" alt="Java" title="Java">
-          <img src="media/icons/c.svg" width="48" height="48" loading="lazy" alt="C" title="C">
-          <img src="media/icons/cpp.svg" width="48" height="48" loading="lazy" alt="C++" title="C++">
-          <img src="media/icons/html.svg" width="48" height="48" loading="lazy" alt="HTML" title="HTML">
-          <img src="media/icons/css.svg" width="48" height="48" loading="lazy" alt="CSS" title="CSS">
+          <figure class="skill"><img src="media/icons/python.svg" width="48" height="48" loading="lazy" alt="" title="Python"><figcaption>Python</figcaption></figure>
+          <figure class="skill"><img src="media/icons/dart.svg" width="48" height="48" loading="lazy" alt="" title="Dart"><figcaption>Dart</figcaption></figure>
+          <figure class="skill"><img src="media/icons/ts.svg" width="48" height="48" loading="lazy" alt="" title="TypeScript"><figcaption>TypeScript</figcaption></figure>
+          <figure class="skill"><img src="media/icons/js.svg" width="48" height="48" loading="lazy" alt="" title="JavaScript"><figcaption>JavaScript</figcaption></figure>
+          <figure class="skill"><img src="media/icons/java.svg" width="48" height="48" loading="lazy" alt="" title="Java"><figcaption>Java</figcaption></figure>
+          <figure class="skill"><img src="media/icons/c.svg" width="48" height="48" loading="lazy" alt="" title="C"><figcaption>C</figcaption></figure>
+          <figure class="skill"><img src="media/icons/cpp.svg" width="48" height="48" loading="lazy" alt="" title="C++"><figcaption>C++</figcaption></figure>
+          <figure class="skill"><img src="media/icons/html.svg" width="48" height="48" loading="lazy" alt="" title="HTML"><figcaption>HTML</figcaption></figure>
+          <figure class="skill"><img src="media/icons/css.svg" width="48" height="48" loading="lazy" alt="" title="CSS"><figcaption>CSS</figcaption></figure>
         </div>
         <h3>Mobile and web</h3>
         <div class="icons">
-          <img src="media/icons/flutter.svg" width="48" height="48" loading="lazy" alt="Flutter" title="Flutter">
-          <img src="media/icons/nextjs.svg" width="48" height="48" loading="lazy" alt="Next.js" title="Next.js">
-          <img src="media/icons/react.svg" width="48" height="48" loading="lazy" alt="React" title="React">
-          <img src="media/icons/django.svg" width="48" height="48" loading="lazy" alt="Django" title="Django">
-          <img src="media/icons/bootstrap.svg" width="48" height="48" loading="lazy" alt="Bootstrap" title="Bootstrap">
-          <img src="media/icons/drf.svg" width="48" height="48" loading="lazy" alt="Django REST Framework" title="Django REST Framework">
+          <figure class="skill"><img src="media/icons/flutter.svg" width="48" height="48" loading="lazy" alt="" title="Flutter"><figcaption>Flutter</figcaption></figure>
+          <figure class="skill"><img src="media/icons/nextjs.svg" width="48" height="48" loading="lazy" alt="" title="Next.js"><figcaption>Next.js</figcaption></figure>
+          <figure class="skill"><img src="media/icons/react.svg" width="48" height="48" loading="lazy" alt="" title="React"><figcaption>React</figcaption></figure>
+          <figure class="skill"><img src="media/icons/django.svg" width="48" height="48" loading="lazy" alt="" title="Django"><figcaption>Django</figcaption></figure>
+          <figure class="skill"><img src="media/icons/bootstrap.svg" width="48" height="48" loading="lazy" alt="" title="Bootstrap"><figcaption>Bootstrap</figcaption></figure>
+          <figure class="skill"><img src="media/icons/drf.svg" width="48" height="48" loading="lazy" alt="" title="Django REST Framework"><figcaption>Django REST Framework</figcaption></figure>
         </div>
         <h3>AI and computer vision</h3>
         <div class="icons">
-          <img src="media/icons/pytorch.svg" width="48" height="48" loading="lazy" alt="PyTorch" title="PyTorch">
-          <img src="media/icons/opencv.svg" width="48" height="48" loading="lazy" alt="OpenCV" title="OpenCV">
-          <img src="media/icons/yolo.svg" width="48" height="48" loading="lazy" alt="YOLO (Ultralytics)" title="YOLO (Ultralytics)">
-          <img src="media/icons/mlkit.svg" width="48" height="48" loading="lazy" alt="Google ML Kit" title="Google ML Kit">
-          <img src="media/icons/gemini.svg" width="48" height="48" loading="lazy" alt="Gemini API" title="Gemini API">
+          <figure class="skill"><img src="media/icons/pytorch.svg" width="48" height="48" loading="lazy" alt="" title="PyTorch"><figcaption>PyTorch</figcaption></figure>
+          <figure class="skill"><img src="media/icons/opencv.svg" width="48" height="48" loading="lazy" alt="" title="OpenCV"><figcaption>OpenCV</figcaption></figure>
+          <figure class="skill"><img src="media/icons/yolo.svg" width="48" height="48" loading="lazy" alt="" title="YOLO (Ultralytics)"><figcaption>YOLO (Ultralytics)</figcaption></figure>
+          <figure class="skill"><img src="media/icons/mlkit.svg" width="48" height="48" loading="lazy" alt="" title="Google ML Kit"><figcaption>Google ML Kit</figcaption></figure>
+          <figure class="skill"><img src="media/icons/gemini.svg" width="48" height="48" loading="lazy" alt="" title="Gemini API"><figcaption>Gemini API</figcaption></figure>
         </div>
         <h3>Data and visualisation</h3>
         <div class="icons">
-          <img src="media/icons/pandas.svg" width="48" height="48" loading="lazy" alt="Pandas" title="Pandas">
-          <img src="media/icons/plotly.svg" width="48" height="48" loading="lazy" alt="Plotly" title="Plotly">
-          <img src="media/icons/streamlit.svg" width="48" height="48" loading="lazy" alt="Streamlit" title="Streamlit">
+          <figure class="skill"><img src="media/icons/pandas.svg" width="48" height="48" loading="lazy" alt="" title="Pandas"><figcaption>Pandas</figcaption></figure>
+          <figure class="skill"><img src="media/icons/plotly.svg" width="48" height="48" loading="lazy" alt="" title="Plotly"><figcaption>Plotly</figcaption></figure>
+          <figure class="skill"><img src="media/icons/streamlit.svg" width="48" height="48" loading="lazy" alt="" title="Streamlit"><figcaption>Streamlit</figcaption></figure>
         </div>
         <h3>Databases</h3>
         <div class="icons">
-          <img src="media/icons/supabase.svg" width="48" height="48" loading="lazy" alt="Supabase" title="Supabase">
-          <img src="media/icons/firebase.svg" width="48" height="48" loading="lazy" alt="Firebase" title="Firebase">
-          <img src="media/icons/postgres.svg" width="48" height="48" loading="lazy" alt="PostgreSQL" title="PostgreSQL">
-          <img src="media/icons/mongodb.svg" width="48" height="48" loading="lazy" alt="MongoDB" title="MongoDB">
+          <figure class="skill"><img src="media/icons/supabase.svg" width="48" height="48" loading="lazy" alt="" title="Supabase"><figcaption>Supabase</figcaption></figure>
+          <figure class="skill"><img src="media/icons/firebase.svg" width="48" height="48" loading="lazy" alt="" title="Firebase"><figcaption>Firebase</figcaption></figure>
+          <figure class="skill"><img src="media/icons/postgres.svg" width="48" height="48" loading="lazy" alt="" title="PostgreSQL"><figcaption>PostgreSQL</figcaption></figure>
+          <figure class="skill"><img src="media/icons/mongodb.svg" width="48" height="48" loading="lazy" alt="" title="MongoDB"><figcaption>MongoDB</figcaption></figure>
         </div>
         <h3>Deployment, testing and tools</h3>
         <div class="icons">
-          <img src="media/icons/docker.svg" width="48" height="48" loading="lazy" alt="Docker" title="Docker">
-          <img src="media/icons/githubactions.svg" width="48" height="48" loading="lazy" alt="GitHub Actions" title="GitHub Actions">
-          <img src="media/icons/vercel.svg" width="48" height="48" loading="lazy" alt="Vercel" title="Vercel">
-          <img src="media/icons/git.svg" width="48" height="48" loading="lazy" alt="Git" title="Git">
-          <img src="media/icons/github.svg" width="48" height="48" loading="lazy" alt="GitHub" title="GitHub">
-          <img src="media/icons/vscode.svg" width="48" height="48" loading="lazy" alt="VS Code" title="VS Code">
-          <img src="media/icons/jest.svg" width="48" height="48" loading="lazy" alt="Jest" title="Jest">
-          <img src="media/icons/render.svg" width="48" height="48" loading="lazy" alt="Render" title="Render">
-          <img src="media/icons/pytest.svg" width="48" height="48" loading="lazy" alt="pytest" title="pytest">
+          <figure class="skill"><img src="media/icons/docker.svg" width="48" height="48" loading="lazy" alt="" title="Docker"><figcaption>Docker</figcaption></figure>
+          <figure class="skill"><img src="media/icons/githubactions.svg" width="48" height="48" loading="lazy" alt="" title="GitHub Actions"><figcaption>GitHub Actions</figcaption></figure>
+          <figure class="skill"><img src="media/icons/vercel.svg" width="48" height="48" loading="lazy" alt="" title="Vercel"><figcaption>Vercel</figcaption></figure>
+          <figure class="skill"><img src="media/icons/git.svg" width="48" height="48" loading="lazy" alt="" title="Git"><figcaption>Git</figcaption></figure>
+          <figure class="skill"><img src="media/icons/github.svg" width="48" height="48" loading="lazy" alt="" title="GitHub"><figcaption>GitHub</figcaption></figure>
+          <figure class="skill"><img src="media/icons/vscode.svg" width="48" height="48" loading="lazy" alt="" title="VS Code"><figcaption>VS Code</figcaption></figure>
+          <figure class="skill"><img src="media/icons/jest.svg" width="48" height="48" loading="lazy" alt="" title="Jest"><figcaption>Jest</figcaption></figure>
+          <figure class="skill"><img src="media/icons/render.svg" width="48" height="48" loading="lazy" alt="" title="Render"><figcaption>Render</figcaption></figure>
+          <figure class="skill"><img src="media/icons/pytest.svg" width="48" height="48" loading="lazy" alt="" title="pytest"><figcaption>pytest</figcaption></figure>
         </div>
       </div>
       <p>I speak English and Bahasa Malaysia.</p>
+      <div class="pager">
+        <a class="prev" href="#experience" aria-label="Previous section: Experience"><span class="chevron" aria-hidden="true">&lsaquo;</span> Experience</a>
+        <a class="next" href="#contact" aria-label="Next section: Contact">Contact <span class="chevron" aria-hidden="true">&rsaquo;</span></a>
+      </div>
     </section>
 
     <section id="contact" class="contact">
       <h2>Get in touch</h2>
       <p>The quickest way to reach me is email: <a
           href="mailto:hafizhazmi.kassim@gmail.com">hafizhazmi.kassim@gmail.com</a></p>
+      <ul class="links">
+        <li><a target="_blank" rel="noopener" href="https://github.com/MajorFrieza">GitHub</a></li>
+        <li><a target="_blank" rel="noopener" href="https://linkedin.com/in/hafizh-armansyah-777892214">LinkedIn</a></li>
+        <li><a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1A7P4MQXiDvpVzc6Uu7HzwD3x4Tr8Y4HM/view?usp=drive_link">Resume (PDF)</a></li>
+      </ul>
+      <div class="pager">
+        <a class="prev" href="#skills" aria-label="Previous section: Skills"><span class="chevron" aria-hidden="true">&lsaquo;</span> Skills</a>
+      </div>
     </section>
+  <footer>
+    <p>&copy; 2026 Hafizh Armansyah</p>
+  </footer>
   </main>
+  </div>
+
+  <!-- Search window: opened by the search box or Ctrl+K / Cmd+K. script.js fills the list from the sidebar. -->
+  <dialog class="search" aria-label="Search sections">
+    <input type="text" role="combobox" aria-expanded="true" aria-controls="search-results" aria-autocomplete="list"
+      aria-label="Search sections" placeholder="Search sections" autocomplete="off" spellcheck="false">
+    <ul id="search-results" role="listbox" aria-label="Sections"></ul>
+    <p class="search-empty" hidden>No matching section</p>
+  </dialog>
 
   <script src="./script.js" defer></script>
+  <script src="./hero.js" defer></script>
 </body>
 
 </html>

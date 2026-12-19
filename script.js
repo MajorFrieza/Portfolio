@@ -1,21 +1,284 @@
-// Highlights the menu link for the section currently on screen.
+// Everything interactive except the particle wave (that is hero.js). Each numbered block below is a
+// function that runs once on its own, so you can read, change or delete one without touching the rest:
+//   1. Sections (routing)   2. Phone drawer    3. Theme    4. Clock    5. Music
+//   6. Project cards        7. Screenshot viewer           8. Search (Ctrl+K)
+
+// localStorage can be blocked (private windows, strict settings), and then even reading it throws
+// an error. These two helpers swallow that error, so the page works and just doesn't remember.
+function readSetting(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+function saveSetting(key, value) {
+  try { localStorage.setItem(key, value); } catch (e) { /* not remembered, nothing else breaks */ }
+}
+
+// ---- 1. Sections: show one at a time, chosen by the #hash in the address -------------------------
+// Every link to a section is a plain link such as href="#about". Clicking one changes the hash, the
+// browser fires "hashchange", and show() below reacts. The Back and Forward buttons change the hash
+// too, so they work without any extra code.
 (function () {
-  var links = document.querySelectorAll('.topnav ul a');
-  var map = {};
-  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-  map['more-projects'] = map['projects'];
-  if (!('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      links.forEach(function (a) { a.removeAttribute('aria-current'); });
-      var a = map[e.target.id];
-      if (a) a.setAttribute('aria-current', 'true');
+  var root = document.documentElement;
+  var links = Array.prototype.slice.call(document.querySelectorAll('.sidebar a'));
+  var order = links.map(function (a) { return a.getAttribute('href').slice(1); });   // ['introduction', 'about', ...]
+  var active = null;   // id of the section on screen
+
+  function show() {
+    var id = location.hash.slice(1);
+    if (order.indexOf(id) === -1) id = order[0];   // no hash, or an unknown one: Introduction
+    var first = active === null;
+    if (id === active) return;
+    active = id;
+
+    order.forEach(function (name, i) {
+      // styles.css hides every section without is-active.
+      document.getElementById(name).classList.toggle('is-active', name === id);
+      if (name === id) links[i].setAttribute('aria-current', 'page');
+      else links[i].removeAttribute('aria-current');
     });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('main section[id]').forEach(function (s) { io.observe(s); });
+    root.classList.remove('deep-link');   // set in index.html when the page opens on another section
+
+    if (first) return;
+    root.classList.add('has-switched');   // turns on the fade, which the first view doesn't need
+    window.scrollTo(0, 0);
+    // Move the keyboard focus too: the link that was clicked may have just been hidden.
+    document.getElementById(id).focus({ preventScroll: true });
+  }
+
+  // Lets a section receive focus from code, and gives screen readers its name.
+  links.forEach(function (a, i) {
+    var section = document.getElementById(order[i]);
+    section.tabIndex = -1;
+    section.setAttribute('aria-label', a.textContent);
+  });
+
+  // Without this, the browser would also try to restore an old scroll position on Back and Forward.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('hashchange', show);
+  show();
+
+  // Left and right arrow keys: previous and next section.
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;         // Alt+Left is the browser's Back
+    if (document.querySelector('dialog[open]')) return;                   // project, screenshot or search open
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;   // typing
+    var next = order[order.indexOf(active) + (e.key === 'ArrowRight' ? 1 : -1)];
+    if (!next) return;                                                    // already at the first or last one
+    e.preventDefault();
+    location.hash = next;   // fires "hashchange", exactly like clicking a link
+  });
+
+  // "Skip to content" must not change the hash, or it would switch sections.
+  document.querySelector('.skip').addEventListener('click', function (e) {
+    e.preventDefault();
+    document.getElementById(active).focus();
+  });
 })();
 
+// ---- 2. Phone drawer: the menu button slides the sidebar in -------------------------------------
+(function () {
+  var button = document.querySelector('.menu-button');
+  var sidebar = document.querySelector('.sidebar');
+  var shade = document.querySelector('.drawer-shade');
+  var main = document.querySelector('main');
+
+  function setOpen(open) {
+    sidebar.classList.toggle('is-open', open);
+    shade.hidden = !open;
+    main.inert = open;   // the page behind can't be clicked or tabbed into while the drawer is open
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close sections menu' : 'Open sections menu');
+  }
+  function isOpen() { return sidebar.classList.contains('is-open'); }
+
+  button.addEventListener('click', function () { setOpen(!isOpen()); });
+  shade.addEventListener('click', function () { setOpen(false); });
+  sidebar.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) { setOpen(false); button.focus(); }
+  });
+  window.addEventListener('hashchange', function () { if (isOpen()) setOpen(false); });   // Back button, arrow keys
+  // Turning a tablet sideways can switch to the desktop layout: don't leave the page locked.
+  window.addEventListener('resize', function () {
+    if (isOpen() && getComputedStyle(button).display === 'none') setOpen(false);
+  });
+})();
+
+// ---- 3. Theme: dark or light --------------------------------------------------------------------
+// The small script at the top of index.html has already set data-theme on <html>. styles.css has a
+// list of colours for each value, so changing that one attribute recolours the whole page.
+(function () {
+  var root = document.documentElement;
+  var button = document.querySelector('.theme-button');
+  var themeColor = document.querySelector('meta[name="theme-color"]');
+  var system = window.matchMedia('(prefers-color-scheme: light)');
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    var label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    // Colours the browser's own bar on phones.
+    themeColor.content = getComputedStyle(root).getPropertyValue('--paper').trim();
+    // Tells hero.js to recolour the wave.
+    document.dispatchEvent(new CustomEvent('themechange'));
+  }
+
+  button.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    saveSetting('theme', next);
+    apply(next);
+  });
+  // Follow the system setting if it changes, unless the visitor has chosen a theme here.
+  system.addEventListener('change', function () {
+    if (!readSetting('theme')) apply(system.matches ? 'light' : 'dark');
+  });
+  apply(root.getAttribute('data-theme'));
+})();
+
+// ---- 4. Clock: the time in Malaysia, wherever the visitor is ------------------------------------
+(function () {
+  var hm = document.querySelector('.clock .hm');
+  var sec = document.querySelector('.clock .sec');
+  var format = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit', second: '2-digit'
+  });
+
+  function tick() {
+    var text = format.format(new Date());   // for example "14:05:09"
+    hm.textContent = text.slice(0, 5);
+    sec.textContent = text.slice(5);        // hidden on phones, where space is tight
+    // Wait exactly until the next full second, so the clock never drifts or skips.
+    setTimeout(tick, 1000 - Date.now() % 1000);
+  }
+  tick();
+})();
+
+// ---- 5. Music: off until the visitor turns it on ------------------------------------------------
+(function () {
+  var SRC = 'media/music.mp3';
+  var VOLUME = 0.2;   // 0 = silent, 1 = full
+  var button = document.querySelector('.music-button');
+  var audio = null;   // created on the first play, so the file isn't downloaded for everyone else
+
+  function show(playing, label) {
+    button.setAttribute('aria-pressed', String(playing));
+    button.setAttribute('aria-label', label);
+    button.title = label;
+  }
+
+  function play() {
+    if (!audio) {
+      audio = new Audio(SRC);
+      audio.loop = true;
+      audio.volume = VOLUME;
+    }
+    audio.play().then(function () {
+      saveSetting('music', 'on');
+      show(true, 'Pause music');
+    }).catch(function (error) {
+      // NotAllowedError: the browser wants a click first. AbortError: paused again while loading.
+      // Anything else means the file is missing or can't be played.
+      var harmless = error.name === 'NotAllowedError' || error.name === 'AbortError';
+      if (!harmless) audio = null;   // try the file again next time
+      show(false, harmless ? 'Play music' : 'Music is not available');
+    });
+  }
+
+  function pause() {
+    audio.pause();
+    saveSetting('music', 'off');
+    show(false, 'Play music');
+  }
+
+  button.addEventListener('click', function () {
+    if (audio && !audio.paused) pause();
+    else play();
+  });
+
+  // Someone who left the music on last time gets it back at their first click or key press.
+  // It can't start sooner: browsers block sound until the visitor does something on the page.
+  if (readSetting('music') === 'on') {
+    var resume = function (e) {
+      document.removeEventListener('click', resume);
+      document.removeEventListener('keydown', resume);
+      if (!button.contains(e.target)) play();   // the button handles its own clicks
+    };
+    document.addEventListener('click', resume);
+    document.addEventListener('keydown', resume);
+  }
+})();
+
+// ---- 6. Project cards ---------------------------------------------------------------------------
+// index.html holds each full write up once. For every project this moves the write up into a window
+// (<dialog>) and leaves a short card behind, made from the same title, subtitle and first paragraph.
+// styles.css cuts the paragraph to two lines. Without JavaScript, the full write ups simply show.
+(function () {
+  if (typeof HTMLDialogElement !== 'function') return;
+
+  document.querySelectorAll('.project-grid').forEach(function (grid) {
+    // Large cards go first, keeping the order they have in index.html.
+    Array.prototype.slice.call(grid.querySelectorAll('[data-featured]')).reverse().forEach(function (card) {
+      grid.insertBefore(card, grid.firstChild);
+    });
+
+    grid.querySelectorAll('.project').forEach(function (card) {
+      var title = card.querySelector('h3');
+      var context = card.querySelector('.context');
+      var summary = card.querySelector('p:not(.context)');
+      var name = title.textContent;
+
+      // The short version: copies, so the originals can move into the window.
+      var short = [title.cloneNode(true), context.cloneNode(true), summary.cloneNode(true)];
+      short[1].title = context.textContent;   // the full subtitle on hover, in case it is still cut off
+      short[2].className = 'summary';
+
+      // The picture on top: the first screenshot in the project's gallery. Projects without
+      // screenshots get a plain box with their first letter, so cards in a row still line up.
+      var shot = card.querySelector('.gallery img');
+      var thumb = document.createElement('div');
+      thumb.className = 'thumb';
+      if (shot) {
+        var picture = shot.cloneNode(true);
+        picture.alt = '';   // decoration here; the description stays on the one in the gallery
+        // Large cards need a sharper picture than the small gallery one: use the full screenshot.
+        if (card.hasAttribute('data-featured')) picture.src = shot.closest('a').getAttribute('href');
+        thumb.appendChild(picture);
+      } else {
+        thumb.textContent = name.charAt(0);
+        thumb.setAttribute('aria-hidden', 'true');
+      }
+      short.unshift(thumb);
+
+      var dialog = document.createElement('dialog');
+      dialog.className = 'project-window';
+      dialog.setAttribute('aria-label', name);
+      dialog.innerHTML = '<div class="window-bar"><button type="button">Close</button></div>' +
+        '<div class="project-full"></div>';
+      var full = dialog.querySelector('.project-full');
+      while (card.firstChild) full.appendChild(card.firstChild);
+      document.body.appendChild(dialog);
+
+      var more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'learn-more';
+      more.textContent = 'Learn more';
+      more.setAttribute('aria-label', 'Learn more about ' + name);
+      short.concat(more).forEach(function (el) { card.appendChild(el); });
+
+      more.addEventListener('click', function () {
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      });
+      dialog.querySelector('.window-bar button').addEventListener('click', function () { dialog.close(); });
+      // A click on the dialog itself, not on something inside it, is a click on the dark area around it.
+      dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    });
+    grid.classList.add('is-cards');
+  });
+})();
+
+// ---- 7. Screenshot viewer -----------------------------------------------------------------------
 // Opens a screenshot full size when its thumbnail is clicked.
 // Without JavaScript, the link simply opens the image in a new page.
 (function () {
@@ -63,4 +326,110 @@
   });
 
   dlg.addEventListener('close', function () { img.removeAttribute('src'); });
+})();
+
+// ---- 8. Search: Ctrl+K or Cmd+K filters the sections and jumps to one ---------------------------
+(function () {
+  var dialog = document.querySelector('.search');
+  var opener = document.querySelector('.search-button');
+  if (typeof HTMLDialogElement !== 'function') { opener.hidden = true; return; }
+
+  var input = dialog.querySelector('input');
+  var list = dialog.querySelector('ul');
+  var empty = dialog.querySelector('.search-empty');
+  var shown = [];      // the sections matching right now
+  var selected = 0;    // which of them is highlighted
+
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) opener.querySelector('kbd').textContent = '\u2318 K';
+
+  // Build the list from the sidebar, so there is only one list of sections to maintain. The headings
+  // inside each section count too: typing "Selera" finds Projects.
+  var sections = Array.prototype.map.call(document.querySelectorAll('.sidebar a'), function (link) {
+    var section = document.querySelector(link.getAttribute('href'));
+    var headings = Array.prototype.map.call(section.querySelectorAll('h2, h3'), function (h) { return h.textContent; });
+    return { name: link.textContent, link: link, headings: headings };
+  });
+
+  function filter() {
+    var query = input.value.trim().toLowerCase();
+    function matches(text) { return text.toLowerCase().indexOf(query) !== -1; }
+
+    shown = [];
+    sections.forEach(function (s) {
+      if (matches(s.name)) shown.push({ section: s, hint: '' });
+      else {
+        var heading = s.headings.filter(matches)[0];
+        if (heading) shown.push({ section: s, hint: heading });
+      }
+    });
+
+    list.textContent = '';
+    shown.forEach(function (match, i) {
+      var item = document.createElement('li');
+      item.id = 'search-result-' + i;
+      item.setAttribute('role', 'option');
+      item.textContent = match.section.name;
+      if (match.hint) {
+        var hint = document.createElement('small');
+        hint.textContent = match.hint;
+        item.appendChild(hint);
+      }
+      item.addEventListener('click', function () { go(i); });
+      item.addEventListener('pointermove', function () { select(i); });
+      list.appendChild(item);
+    });
+    list.hidden = !shown.length;
+    empty.hidden = !!shown.length;
+    select(0);
+  }
+
+  // The cursor stays in the text box; aria-activedescendant tells screen readers which item is picked.
+  function select(i) {
+    selected = i;
+    Array.prototype.forEach.call(list.children, function (item, n) {
+      item.setAttribute('aria-selected', String(n === i));
+    });
+    if (list.children[i]) {
+      input.setAttribute('aria-activedescendant', list.children[i].id);
+      list.children[i].scrollIntoView({ block: 'nearest' });
+    } else input.removeAttribute('aria-activedescendant');
+  }
+
+  function go(i) {
+    if (!shown[i]) return;
+    // Close every open window (a project may be open underneath), then use the real sidebar link.
+    document.querySelectorAll('dialog[open]').forEach(function (d) { d.close(); });
+    shown[i].section.link.click();
+  }
+
+  function open() {
+    if (dialog.open) return;
+    input.value = '';
+    filter();
+    dialog.showModal();
+    input.focus();
+  }
+
+  opener.addEventListener('click', open);
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') {
+      e.preventDefault();   // stop the browser's own Ctrl+K
+      if (dialog.open) dialog.close();
+      else open();
+    }
+  });
+
+  input.addEventListener('input', filter);
+  input.addEventListener('keydown', function (e) {
+    if (e.isComposing) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      var step = e.key === 'ArrowDown' ? 1 : -1;
+      if (shown.length) select((selected + step + shown.length) % shown.length);   // wraps around
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      go(selected);
+    }
+  });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
 })();
