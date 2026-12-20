@@ -239,10 +239,16 @@ function saveSetting(key, value) {
       var thumb = document.createElement('div');
       thumb.className = 'thumb';
       if (shot) {
-        var picture = shot.cloneNode(true);
+        // A new image, not a copy: copying one starts its download straight away, even while
+        // Projects is hidden. Setting loading before src makes it wait until the card is near the screen.
+        var picture = document.createElement('img');
+        picture.loading = 'lazy';
+        picture.width = shot.getAttribute('width');
+        picture.height = shot.getAttribute('height');
         picture.alt = '';   // decoration here; the description stays on the one in the gallery
         // Large cards need a sharper picture than the small gallery one: use the full screenshot.
-        if (card.hasAttribute('data-featured')) picture.src = shot.closest('a').getAttribute('href');
+        picture.src = card.hasAttribute('data-featured')
+          ? shot.closest('a').getAttribute('href') : shot.getAttribute('src');
         thumb.appendChild(picture);
       } else {
         thumb.textContent = name.charAt(0);
