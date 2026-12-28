@@ -1,7 +1,7 @@
 // Everything interactive except the particle wave (that is hero.js). Each numbered block below is a
 // function that runs once on its own, so you can read, change or delete one without touching the rest:
 //   1. Sections (routing)   2. Phone drawer    3. Theme    4. Clock    5. Music
-//   6. Project cards        7. Screenshot viewer           8. Search (Ctrl+K)
+//   6. Project cards        7. Experience timeline   8. Screenshot viewer   9. Search (Ctrl+K)
 
 // localStorage can be blocked (private windows, strict settings), and then even reading it throws
 // an error. These two helpers swallow that error, so the page works and just doesn't remember.
@@ -43,7 +43,7 @@ function saveSetting(key, value) {
       seen[id] = true;
       var entering = document.getElementById(id);
       entering.classList.add('is-entering');
-      setTimeout(function () { entering.classList.remove('is-entering'); }, 1500);
+      setTimeout(function () { entering.classList.remove('is-entering'); }, 2500);
     }
 
     if (first) return;
@@ -290,7 +290,56 @@ function saveSetting(key, value) {
   });
 })();
 
-// ---- 7. Screenshot viewer -----------------------------------------------------------------------
+// ---- 7. Experience timeline ---------------------------------------------------------------------
+// The line and the dots are drawn in styles.css ("Experience timeline"). This part does two jobs:
+//  1. Measures where each dot is, so the line starts at the first dot and ends at the last one.
+//  2. Works out when the growing line reaches each dot, and gives that job's card a delay (--at),
+//     so the card comes in just as the line gets there. Its bullets follow, 50 ms apart (--n).
+(function () {
+  var section = document.getElementById('experience');
+  var timeline = section && section.querySelector('.timeline');
+  if (!timeline) return;
+  var DRAW = 800;   // how long the line takes to draw, in ms. Keep in step with draw-line in styles.css.
+  var jobs = Array.prototype.slice.call(timeline.querySelectorAll('.job'));
+
+  // A logo that fails to load is removed, so the box shows its letter instead.
+  timeline.querySelectorAll('.logo img').forEach(function (img) {
+    function drop() { img.remove(); }
+    if (img.complete && img.naturalWidth === 0) drop();
+    else img.addEventListener('error', drop);
+  });
+
+  // Each bullet's place in its list.
+  jobs.forEach(function (job) {
+    job.querySelectorAll('.points li').forEach(function (li, n) { li.style.setProperty('--n', n); });
+  });
+
+  function measure() {
+    if (!section.classList.contains('is-active')) return;   // hidden sections have no size to measure
+    // offsetTop ignores the slide-in movement, so these are the resting positions.
+    var dots = jobs.map(function (job) {
+      var logo = job.querySelector('.logo');
+      return job.offsetTop + logo.offsetTop + logo.offsetHeight / 2;   // the middle of the logo
+    });
+    var first = dots[0], length = dots[dots.length - 1] - first;
+    timeline.style.setProperty('--line-top', first + 'px');
+    timeline.style.setProperty('--line-length', length + 'px');
+    // The line grows at a steady speed, so it reaches a dot at the same fraction of
+    // DRAW as the dot's fraction of the line's length.
+    jobs.forEach(function (job, i) {
+      var at = length ? Math.round(DRAW * (dots[i] - first) / length) : 0;
+      job.style.setProperty('--at', at + 'ms');
+    });
+  }
+
+  // The section-switching code runs first and adds is-entering. This runs straight after,
+  // in the same moment, so the delays are set before the browser starts the animations.
+  measure();
+  window.addEventListener('hashchange', measure);
+  window.addEventListener('resize', measure);   // titles wrap differently on a new width
+})();
+
+// ---- 8. Screenshot viewer -----------------------------------------------------------------------
 // Opens a screenshot full size when its thumbnail is clicked.
 // Without JavaScript, the link simply opens the image in a new page.
 (function () {
@@ -340,7 +389,7 @@ function saveSetting(key, value) {
   dlg.addEventListener('close', function () { img.removeAttribute('src'); });
 })();
 
-// ---- 8. Search: Ctrl+K or Cmd+K filters the sections and jumps to one ---------------------------
+// ---- 9. Search: Ctrl+K or Cmd+K filters the sections and jumps to one ---------------------------
 (function () {
   var dialog = document.querySelector('.search');
   var opener = document.querySelector('.search-button');

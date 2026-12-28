@@ -442,9 +442,17 @@
 
     <section id="experience">
       <h2>Experience</h2>
-      <article class="project">
-        <h3>Data Analyst, Chancellery Building, Universiti Malaysia Sarawak</h3>
-        <p class="context">Protégé, November 2026 to July 2027</p>
+      <!-- A timeline, newest job first. is-current gives the job a pulsing lavender dot.
+           Each logo box shows its data-letter if the picture is missing. -->
+      <div class="timeline">
+      <article class="project job is-current">
+        <div class="job-head">
+          <span class="logo" data-letter="U"><img src="media/logos/unimas.png" width="40" height="40" alt=""></span>
+          <div>
+            <h3>Data Analyst, Chancellery Building, Universiti Malaysia Sarawak</h3>
+            <p class="context">Protégé, November 2026 to July 2027</p>
+          </div>
+        </div>
         <ul class="points">
           <li>Participant in the PROTEGE programme through Maltimur Aktif Unggul JV Sdn Bhd, attached to the Deputy Vice-Chancellor Office</li>
           <li>Appointed by the Deputy Vice-Chancellor (Student Affairs and Alumni) as a data analyst under his supervision, working on data analysis and reporting</li>
@@ -453,9 +461,14 @@
           <li>Involved in creating the activities report booklet for publication</li>
         </ul>
       </article>
-      <article class="project">
-        <h3>Operation Executive & System Analyst, Mutiara Technology Centre Sdn Bhd</h3>
-        <p class="context">Internship, March to September 2025</p>
+      <article class="project job">
+        <div class="job-head">
+          <span class="logo" data-letter="M"><img src="media/logos/mtech.png" width="40" height="40" alt=""></span>
+          <div>
+            <h3>Operation Executive & System Analyst, Mutiara Technology Centre Sdn Bhd</h3>
+            <p class="context">Internship, March to September 2025</p>
+          </div>
+        </div>
         <ul class="points">
           <li>Helped define requirements for a QR based Digital Attendance Management System with the CEO and Head of Web Development, tested the prototype, and presented the live demo to the client</li>
           <li>Gathered client feedback and requirements for two websites: layout mockups for YAKIN, and an online membership payment gateway for Kuching City FC</li>
@@ -465,6 +478,7 @@
           <li>Designed the company profile, training brochures and the official company shirt, and helped plan and run training programmes such as SCOPE</li>
         </ul>
       </article>
+      </div>
       <div class="pager">
         <a class="prev" href="#projects" aria-label="Previous section: Projects"><span class="chevron" aria-hidden="true">&lsaquo;</span> Projects</a>
         <a class="next" href="#skills" aria-label="Next section: Skills">Skills <span class="chevron" aria-hidden="true">&rsaquo;</span></a>
