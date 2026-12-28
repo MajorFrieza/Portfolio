@@ -217,11 +217,6 @@ function saveSetting(key, value) {
   if (typeof HTMLDialogElement !== 'function') return;
 
   document.querySelectorAll('.project-grid').forEach(function (grid) {
-    // Large cards go first, keeping the order they have in index.html.
-    Array.prototype.slice.call(grid.querySelectorAll('[data-featured]')).reverse().forEach(function (card) {
-      grid.insertBefore(card, grid.firstChild);
-    });
-
     grid.querySelectorAll('.project').forEach(function (card) {
       var title = card.querySelector('h3');
       var context = card.querySelector('.context');
@@ -246,9 +241,7 @@ function saveSetting(key, value) {
         picture.width = shot.getAttribute('width');
         picture.height = shot.getAttribute('height');
         picture.alt = '';   // decoration here; the description stays on the one in the gallery
-        // Large cards need a sharper picture than the small gallery one: use the full screenshot.
-        picture.src = card.hasAttribute('data-featured')
-          ? shot.closest('a').getAttribute('href') : shot.getAttribute('src');
+        picture.src = shot.getAttribute('src');
         thumb.appendChild(picture);
       } else {
         thumb.textContent = name.charAt(0);

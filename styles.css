@@ -774,31 +774,30 @@ h2 {
     color: var(--muted)
 }
 
-/* script.js adds is-cards once it has turned the write ups into cards. */
+/* script.js adds is-cards once it has turned the write ups into cards. Every card is the same size,
+   three to a row. Flex rather than grid, so a last row that isn't full is centred. */
 .project-grid.is-cards {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem
+    --cols: 3;
+    --gap: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap)
 }
 
-/* More room for the four cards in a row on wide screens. */
+/* More room for three cards in a row on wide screens. */
 main #projects {
     max-width: calc(70rem + 2 * var(--gutter))
 }
 
 .is-cards .project {
-    --card-pad: 1rem;
+    --card-pad: 1.15rem;
     position: relative;
     display: flex;
     flex-direction: column;
+    flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
     margin: 0;
     padding: var(--card-pad)
-}
-
-/* Large cards take two of the four columns. */
-.is-cards [data-featured] {
-    --card-pad: 1.35rem;
-    grid-column: span 2
 }
 
 .is-cards .project:hover {
@@ -837,46 +836,33 @@ main #projects {
     overflow: hidden
 }
 
+/* Both always take two lines of room, even when the text fits on one, so every card is as tall as the others. */
 .is-cards .context {
+    min-height: calc(2 * 1.45em);
     margin-bottom: .75rem;
     font-size: .8125rem
 }
 
-.is-cards [data-featured] h3 {
-    font-size: 1.35rem
+.is-cards .summary {
+    min-height: calc(2 * 1.6em);
+    margin-bottom: 1rem;
+    font-size: .875rem;
+    line-height: 1.6;
+    color: var(--soft)
 }
 
-.is-cards [data-featured] .context {
-    font-size: .9375rem
-}
-
-.is-cards [data-featured] .summary {
-    font-size: 1rem
-}
-
-/* Tablets and small laptops: two columns. Large cards take one each, so they stay side by side. */
+/* Tablets and small laptops: two columns. */
 @media (max-width:1100px) {
     .project-grid.is-cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr))
-    }
-
-    .is-cards [data-featured] {
-        grid-column: auto
+        --cols: 2
     }
 }
 
 /* Phones: one card per row. */
 @media (max-width:600px) {
     .project-grid.is-cards {
-        grid-template-columns: minmax(0, 1fr)
+        --cols: 1
     }
-}
-
-.is-cards .summary {
-    margin-bottom: 1rem;
-    font-size: .875rem;
-    line-height: 1.6;
-    color: var(--soft)
 }
 
 .learn-more {
