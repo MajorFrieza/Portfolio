@@ -804,6 +804,26 @@ main #projects {
     border-color: var(--accent)
 }
 
+/* With a mouse, a card lifts a little and its picture zooms in slowly, to show it can be clicked. */
+@media (hover:hover) {
+    .is-cards .project {
+        transition: border-color .2s, transform .25s ease, box-shadow .25s ease
+    }
+
+    .is-cards .project:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px -14px rgb(0 0 0 / .55)
+    }
+
+    .is-cards .thumb img {
+        transition: transform .6s ease
+    }
+
+    .is-cards .project:hover .thumb img {
+        transform: scale(1.04)
+    }
+}
+
 /* The screenshot on top. The negative margins cancel the card's padding, so it reaches the edges. */
 .thumb {
     display: grid;
@@ -1225,6 +1245,39 @@ footer p {
     .project,
     .project-full {
         --pad: 1.1rem
+    }
+}
+
+/* ------------------------------------------------------------------
+   Entrances: the first time a section opens, script.js adds is-entering
+   for a moment. Its title slides up, the project cards rise one after
+   another and the skill icons pop in. All of it is done in under a second.
+   ------------------------------------------------------------------ */
+.is-entering h2 {
+    animation: rise-in .45s ease both
+}
+
+.is-entering .is-cards .project {
+    animation: rise-in .5s cubic-bezier(.2, .7, .3, 1) both;
+    animation-delay: calc(var(--i, 0) * 45ms + 80ms)
+}
+
+.is-entering .skill {
+    animation: pop-in .35s cubic-bezier(.3, 1.4, .5, 1) both;
+    animation-delay: calc(var(--i, 0) * 12ms + 80ms)
+}
+
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px)
+    }
+}
+
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        transform: scale(.6)
     }
 }
 

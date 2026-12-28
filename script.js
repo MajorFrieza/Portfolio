@@ -21,6 +21,7 @@ function saveSetting(key, value) {
   var links = Array.prototype.slice.call(document.querySelectorAll('.sidebar a'));
   var order = links.map(function (a) { return a.getAttribute('href').slice(1); });   // ['introduction', 'about', ...]
   var active = null;   // id of the section on screen
+  var seen = {};       // sections already shown once, so their entrance plays only the first time
 
   function show() {
     var id = location.hash.slice(1);
@@ -37,6 +38,14 @@ function saveSetting(key, value) {
     });
     root.classList.remove('deep-link');   // set in index.html when the page opens on another section
 
+    // The first time a section opens, its title, cards and skill icons come in (see "Entrances" in styles.css).
+    if (!seen[id]) {
+      seen[id] = true;
+      var entering = document.getElementById(id);
+      entering.classList.add('is-entering');
+      setTimeout(function () { entering.classList.remove('is-entering'); }, 1500);
+    }
+
     if (first) return;
     root.classList.add('has-switched');   // turns on the fade, which the first view doesn't need
     window.scrollTo(0, 0);
@@ -50,6 +59,9 @@ function saveSetting(key, value) {
     section.tabIndex = -1;
     section.setAttribute('aria-label', a.textContent);
   });
+
+  // Each skill icon gets its place in the list, so they can come in one after another.
+  document.querySelectorAll('.skill').forEach(function (skill, i) { skill.style.setProperty('--i', i); });
 
   // Without this, the browser would also try to restore an old scroll position on Back and Forward.
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -217,7 +229,8 @@ function saveSetting(key, value) {
   if (typeof HTMLDialogElement !== 'function') return;
 
   document.querySelectorAll('.project-grid').forEach(function (grid) {
-    grid.querySelectorAll('.project').forEach(function (card) {
+    grid.querySelectorAll('.project').forEach(function (card, i) {
+      card.style.setProperty('--i', i);   // its place in the grid, so the cards come in one after another
       var title = card.querySelector('h3');
       var context = card.querySelector('.context');
       var summary = card.querySelector('p:not(.context)');
