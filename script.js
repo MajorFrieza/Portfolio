@@ -241,20 +241,22 @@ function saveSetting(key, value) {
       short[1].title = context.textContent;   // the full subtitle on hover, in case it is still cut off
       short[2].className = 'summary';
 
-      // The picture on top: the first screenshot in the project's gallery. Projects without
-      // screenshots get a plain box with their first letter, so cards in a row still line up.
+      // The picture on top: the project's cover (data-cover on the article), or if it has none,
+      // the first screenshot in its gallery. Projects with neither get a plain box with their
+      // first letter, so cards in a row still line up. The gallery keeps the real screenshots.
+      var cover = card.getAttribute('data-cover');
       var shot = card.querySelector('.gallery img');
       var thumb = document.createElement('div');
       thumb.className = 'thumb';
-      if (shot) {
+      if (cover || shot) {
         // A new image, not a copy: copying one starts its download straight away, even while
         // Projects is hidden. Setting loading before src makes it wait until the card is near the screen.
         var picture = document.createElement('img');
         picture.loading = 'lazy';
-        picture.width = shot.getAttribute('width');
-        picture.height = shot.getAttribute('height');
+        picture.width = cover ? 1200 : shot.getAttribute('width');
+        picture.height = cover ? 675 : shot.getAttribute('height');
         picture.alt = '';   // decoration here; the description stays on the one in the gallery
-        picture.src = shot.getAttribute('src');
+        picture.src = cover || shot.getAttribute('src');
         thumb.appendChild(picture);
       } else {
         thumb.textContent = name.charAt(0);
