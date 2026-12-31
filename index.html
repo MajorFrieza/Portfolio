@@ -141,76 +141,46 @@
     <section id="projects">
       <h2>Projects</h2>
       <!-- script.js turns each write up below into a card, and opens it in a window from "Learn more".
-           Every card is the same size, three to a row, in the order they are written here. -->
+           Every card is the same size, three to a row, newest project first. -->
       <div class="project-grid">
-      <article class="project has-demo" data-cover="media/covers/presence-counter.webp">
+      <article class="project has-demo" data-cover="media/covers/flower-gift.webp">
         <figure class="demo">
           <picture>
-            <source srcset="media/cctv-still.webp" media="(prefers-reduced-motion: reduce)">
-            <img src="media/cctv.webp" width="1200" height="712" loading="lazy"
-              alt="A tour of Presence Counter: the dashboard with people inside and busy hours, the cameras page, a camera watched live with people boxed, all cameras live at once, video playback with jumps between crossings, and drawing a counting line">
+            <source srcset="media/flower-gift-still.webp" media="(prefers-reduced-motion: reduce)">
+            <img src="media/flower-gift.webp" width="1600" height="900" loading="lazy"
+              alt="A tour of Flower Gift: typing the name Mawar and the message For you, with love, the flowers growing at sunset, switching to night so the name appears in stars, opening the Share window, and tapping the seed packet to see the garden grow the way the other person will">
           </picture>
         </figure>
-        <h3>Presence Counter</h3>
-        <p class="context">People counting from CCTV, built for the UNIMAS Sports Centre, 2026</p>
-        <p>A prototype that watches the Sports Centre's existing CCTV cameras and counts people walking in and out
-          across a line drawn on each camera. The dashboard shows how many people are inside each venue right now, the
-          busiest hours and a weekday heatmap, and warns when a venue is nearly full or a camera stops working.</p>
-        <p>People are detected with YOLO11 and followed from frame to frame with ByteTrack. Each crossing is saved as
-          one small database record, and no video or faces are stored. Reports download as PDF or Excel, and the whole
-          system runs on a campus server with Docker Compose.</p>
-        <p class="note">The code is private because it was built for UNIMAS.</p>
+        <h3>Flower Gift</h3>
+        <p class="context">Personal project, 2026</p>
+        <p>Turn a name into a flower garden and send it as a gift. Every letter grows its own flower beside the water,
+          with 12 flowers, 6 colours, 4 styles and 6 backgrounds to choose from, plus occasions for Raya, Lunar New
+          Year, birthdays and convocation. The garden arrives as a seed packet to tap open, and music made from the
+          letters of the name plays as it grows.</p>
+        <p>I built it in plain HTML, CSS and JavaScript, with no framework, build step or server. The flowers are drawn
+          on a canvas and the music is made live in the browser. The whole garden fits inside its link, so there is
+          nothing to store. Gifts can be shared by link or QR code, or saved as an HD picture, video or GIF, and the
+          site works in English and Bahasa Melayu.</p>
+        <p class="view"><a target="_blank" rel="noopener" href="https://majorfrieza.github.io/flower-gift/">Live demo</a>
+          <span class="note">(no sign-up needed)</span></p>
+        <p class="note">Inspired by flowers-for-someone by FIQTOR. The code and drawings are my own.</p>
         <ul class="stack">
-          <li style="--icon: url(media/icons/tags/python.svg)">Python</li>
-          <li style="--icon: url(media/icons/tags/django.svg)">Django</li>
           <li style="--icon: url(media/icons/tags/javascript.svg)">JavaScript</li>
-          <li style="--icon: url(media/icons/tags/yolo.svg)">YOLO11</li>
-          <li style="--icon: url(media/icons/tags/pytorch.svg)">PyTorch</li>
-          <li>ByteTrack</li>
-          <li style="--icon: url(media/icons/tags/opencv.svg)">OpenCV</li>
-          <li style="--icon: url(media/icons/tags/postgresql.svg)">PostgreSQL</li>
-          <li style="--icon: url(media/icons/tags/docker.svg)">Docker</li>
-          <li style="--icon: url(media/icons/tags/pytest.svg)">pytest</li>
+          <li style="--icon: url(media/icons/tags/html.svg)">HTML</li>
+          <li style="--icon: url(media/icons/tags/css.svg)">CSS</li>
+          <li>Canvas 2D</li>
+          <li>Web Audio API</li>
+          <li>WebCodecs</li>
         </ul>
-        <ul class="gallery" aria-label="Presence Counter screenshots">
-          <li><a href="media/shots/cctv-dashboard.webp" data-caption="Presence Counter: Dashboard"><img src="media/shots/cctv-dashboard-thumb.webp" width="960" height="600" loading="lazy" alt="Dashboard with people inside against the venue limit, busy hours and a weekday heatmap"><span>Dashboard</span></a></li>
-          <li><a href="media/shots/cctv-live-wall.webp" data-caption="Presence Counter: All cameras live"><img src="media/shots/cctv-live-wall-thumb.webp" width="960" height="600" loading="lazy" alt="Three live camera tiles with people boxed"><span>All cameras live</span></a></li>
-          <li><a href="media/shots/cctv-camera-setup.webp" data-caption="Presence Counter: Drawing the counting line"><img src="media/shots/cctv-camera-setup-thumb.webp" width="960" height="600" loading="lazy" alt="Camera setup page with a counting line drawn on a snapshot"><span>Drawing the counting line</span></a></li>
-          <li><a href="media/shots/cctv-pdf-report.webp" data-caption="Presence Counter: PDF report"><img src="media/shots/cctv-pdf-report-thumb.webp" width="960" height="600" loading="lazy" alt="First page of a PDF visitor report with number tiles and charts"><span>PDF report</span></a></li>
-          <li><a href="media/shots/cctv-phones.webp" data-caption="Presence Counter: On a phone"><img src="media/shots/cctv-phones-thumb.webp" width="960" height="600" loading="lazy" alt="Phone screens of the dashboard, its charts, a live camera and video playback"><span>On a phone</span></a></li>
-        </ul>
-      </article>
-
-      <article class="project has-demo" data-cover="media/covers/selera.webp">
-        <figure class="demo">
-          <picture>
-            <source srcset="media/selera-still.webp" media="(prefers-reduced-motion: reduce)">
-            <img src="media/selera.webp" width="1600" height="1000" loading="lazy"
-              alt="A tour of Selera: the welcome page, signing in, browsing a stall menu, checking out, live order tracking with a pickup code, and the seller's kitchen board">
-          </picture>
-        </figure>
-        <h3>Selera</h3>
-        <p class="context">Final year project, UNIMAS, 2026</p>
-        <p>Campus food pickup for UNIMAS. Students and staff order from campus stalls ahead of time, pay with the
-          stall's own QR code, and follow the order live until it is ready, with a short pickup code to show at the
-          counter. Sellers get a live order board and manage their own menus, and customers can rate their orders.</p>
-        <p>One Flutter codebase runs on Android and the web. I took it from UI/UX wireframes through to deployment,
-          with the Realtime Database security rules tested on the Firebase emulator. Formerly called UNIMAS FoodHub.</p>
-        <p class="view"><a target="_blank" rel="noopener" href="https://majorfrieza.github.io/selera/">Live demo</a>
-          <span class="note">(tap Demo customer or Demo seller, no sign-up needed)</span></p>
-        <ul class="stack">
-          <li style="--icon: url(media/icons/tags/flutter.svg)">Flutter</li>
-          <li style="--icon: url(media/icons/tags/dart.svg)">Dart</li>
-          <li style="--icon: url(media/icons/tags/firebase.svg)">Firebase</li>
-          <li style="--icon: url(media/icons/tags/jest.svg)">Jest</li>
-          <li style="--icon: url(media/icons/tags/githubactions.svg)">GitHub Actions</li>
-        </ul>
-        <ul class="gallery" aria-label="Selera screenshots">
-          <li><a href="media/shots/selera-home.webp" data-caption="Selera: Customer home"><img src="media/shots/selera-home-thumb.webp" width="960" height="600" loading="lazy" alt="Customer home screen with a banner, cuisine filters and popular dishes"><span>Customer home</span></a></li>
-          <li><a href="media/shots/selera-tracking.webp" data-caption="Selera: Live order tracking"><img src="media/shots/selera-tracking-thumb.webp" width="960" height="600" loading="lazy" alt="Order tracking page with a pickup code and live status steps"><span>Live order tracking</span></a></li>
-          <li><a href="media/shots/selera-seller-orders.webp" data-caption="Selera: Seller order board"><img src="media/shots/selera-seller-orders-thumb.webp" width="960" height="600" loading="lazy" alt="Seller orders in New, In the kitchen and Ready for pickup columns"><span>Seller order board</span></a></li>
-          <li><a href="media/shots/selera-seller-dashboard.webp" data-caption="Selera: Seller dashboard"><img src="media/shots/selera-seller-dashboard-thumb.webp" width="960" height="600" loading="lazy" alt="Seller dashboard with today&#x27;s orders, revenue and rating"><span>Seller dashboard</span></a></li>
-          <li><a href="media/shots/selera-phones.webp" data-caption="Selera: On a phone"><img src="media/shots/selera-phones-thumb.webp" width="960" height="600" loading="lazy" alt="Five phone screens of Selera"><span>On a phone</span></a></li>
+        <ul class="gallery" aria-label="Flower Gift screenshots">
+          <li><a href="media/shots/flower-gift-sunset.webp" data-caption="Flower Gift: Sunset"><img src="media/shots/flower-gift-sunset-thumb.webp" width="960" height="600" loading="lazy" alt="Five flowers for the name Bunga growing by a lake at sunset, with reflections in the water"><span>Sunset</span></a></li>
+          <li><a href="media/shots/flower-gift-night.webp" data-caption="Flower Gift: Night"><img src="media/shots/flower-gift-night-thumb.webp" width="960" height="600" loading="lazy" alt="Night garden with the name Aisyah drawn as a constellation"><span>Night</span></a></li>
+          <li><a href="media/shots/flower-gift-raya.webp" data-caption="Flower Gift: Raya"><img src="media/shots/flower-gift-raya-thumb.webp" width="960" height="600" loading="lazy" alt="Village background with palm trees, a wooden house, hanging ketupat and a crescent moon for Raya"><span>Raya</span></a></li>
+          <li><a href="media/shots/flower-gift-birthday.webp" data-caption="Flower Gift: Birthday"><img src="media/shots/flower-gift-birthday-thumb.webp" width="960" height="600" loading="lazy" alt="Beach background with balloons and bunting for a birthday"><span>Birthday</span></a></li>
+          <li><a href="media/shots/flower-gift-flowers.webp" data-caption="Flower Gift: Flowers"><img src="media/shots/flower-gift-flowers-thumb.webp" width="960" height="600" loading="lazy" alt="Flower picker with styles, letters, twelve flowers and six colours"><span>Flowers</span></a></li>
+          <li><a href="media/shots/flower-gift-theme.webp" data-caption="Flower Gift: Theme"><img src="media/shots/flower-gift-theme-thumb.webp" width="960" height="600" loading="lazy" alt="Theme picker with six backgrounds and the occasions, over a rainforest"><span>Theme</span></a></li>
+          <li><a href="media/shots/flower-gift-share.webp" data-caption="Flower Gift: Share"><img src="media/shots/flower-gift-share-thumb.webp" width="960" height="600" loading="lazy" alt="Share window with a picture of the garden, a QR code, and buttons to copy the link and save files"><span>Share</span></a></li>
+          <li><a href="media/shots/flower-gift-phones.webp" data-caption="Flower Gift: On a phone"><img src="media/shots/flower-gift-phones-thumb.webp" width="960" height="600" loading="lazy" alt="Four phone screens: the garden for the name Bunga, the flower picker, a seed packet labelled Seeds for Mawar, and the opened night garden with the name in stars"><span>On a phone</span></a></li>
         </ul>
       </article>
 
@@ -247,87 +217,11 @@
           <li><a href="media/shots/koreago-learn.webp" data-caption="KoreaGo: Classroom"><img src="media/shots/koreago-learn-thumb.webp" width="960" height="600" loading="lazy" alt="Classroom dashboard with the next lesson, a learning path of 15 lessons, a progress ring, streak, XP, the daily goal and badges"><span>Classroom</span></a></li>
           <li><a href="media/shots/koreago-builder.webp" data-caption="KoreaGo: Syllable builder"><img src="media/shots/koreago-builder-thumb.webp" width="960" height="600" loading="lazy" alt="Syllable builder with ㅎ, ㅏ and the final ㄴ joined into the block 한, read as han, with grids of consonants, vowels and final consonants"><span>Syllable builder</span></a></li>
           <li><a href="media/shots/koreago-lesson.webp" data-caption="KoreaGo: Lesson"><img src="media/shots/koreago-lesson-thumb.webp" width="960" height="600" loading="lazy" alt="Food and dining lesson with a tip and a list of key words, each with a listen button, romanization and meaning"><span>Lesson</span></a></li>
-          <li><a href="media/shots/koreago-sentence.webp" data-caption="KoreaGo: Sentence building"><img src="media/shots/koreago-sentence-thumb.webp" width="960" height="600" loading="lazy" alt="Sentence building: Excuse me, where is the restroom? built from the tiles 실례지만, 화장실이 and 어디예요?, with an explanation of each word"><span>Sentence building</span></a></li>
-          <li><a href="media/shots/koreago-spaced.webp" data-caption="KoreaGo: Spaced review"><img src="media/shots/koreago-spaced-thumb.webp" width="960" height="600" loading="lazy" alt="Spaced review question What does this word mean? showing 곧, answered correctly with Soon"><span>Spaced review</span></a></li>
-          <li><a href="media/shots/koreago-speaking.webp" data-caption="KoreaGo: Speaking practice"><img src="media/shots/koreago-speaking-thumb.webp" width="960" height="600" loading="lazy" alt="Speaking practice: the word 역, yeok, Station, with a Hear it first button and That&#x27;s right! We heard 역"><span>Speaking practice</span></a></li>
-          <li><a href="media/shots/koreago-dark-learn.webp" data-caption="KoreaGo: Dark mode"><img src="media/shots/koreago-dark-learn-thumb.webp" width="960" height="600" loading="lazy" alt="The classroom dashboard in dark mode, with a gold daily goal ring"><span>Dark mode</span></a></li>
+          <li><a href="media/shots/koreago-sentence.webp" data-caption="KoreaGo: Sentence building"><img src="media/shots/koreago-sentence-thumb.webp" width="960" height="600" loading="lazy" alt="Sentence building: Mom is at home. built from the tiles 엄마는, 집에 and 있어요, with an explanation of each word"><span>Sentence building</span></a></li>
+          <li><a href="media/shots/koreago-spaced.webp" data-caption="KoreaGo: Spaced review"><img src="media/shots/koreago-spaced-thumb.webp" width="960" height="600" loading="lazy" alt="Spaced review question What does this word mean? showing 옷, answered correctly with Clothes"><span>Spaced review</span></a></li>
+          <li><a href="media/shots/koreago-speaking.webp" data-caption="KoreaGo: Speaking practice"><img src="media/shots/koreago-speaking-thumb.webp" width="960" height="600" loading="lazy" alt="Speaking practice: the word 분, bun, Minute, with a Hear it first button and That&#x27;s right! We heard 분"><span>Speaking practice</span></a></li>
+          <li><a href="media/shots/koreago-dark-learn.webp" data-caption="KoreaGo: Dark mode"><img src="media/shots/koreago-dark-learn-thumb.webp" width="960" height="600" loading="lazy" alt="The classroom dashboard in dark mode, with the daily goal reached"><span>Dark mode</span></a></li>
           <li><a href="media/shots/koreago-phones.webp" data-caption="KoreaGo: On a phone"><img src="media/shots/koreago-phones-thumb.webp" width="960" height="600" loading="lazy" alt="Six phone screens: the classroom, a lesson, practice, a sentence built from word tiles, speaking practice and dark mode"><span>On a phone</span></a></li>
-        </ul>
-      </article>
-
-      <article class="project has-demo" data-cover="media/covers/folio.webp">
-        <figure class="demo">
-          <picture>
-            <source srcset="media/folio-still.webp" media="(prefers-reduced-motion: reduce)">
-            <img src="media/folio.webp" width="1600" height="1000" loading="lazy"
-              alt="A tour of Folio: the home page, the demo overview, moving a card on the Kanban board, filling in a new application from pasted job text, an AI CV match, and switching to light mode">
-          </picture>
-        </figure>
-        <h3>Folio</h3>
-        <p class="context">Personal project, 2026</p>
-        <p>A job application tracker. Paste a job link and it fills in the application for you, then track it on a
-          Kanban board from Applied to Offer. Add your CV and the Gemini API compares it with the job, quoting the
-          parts of your CV that match and listing what is missing.</p>
-        <p>Every detail the AI pulls from a job page is checked against the page text before it is used, and each
-          user only sees their own applications through the REST API.</p>
-        <p class="view"><a target="_blank" rel="noopener"
-            href="https://ai-powered-job-application-tracker-ggdf.onrender.com/">Live demo</a> <span
-            class="note">(click Try the demo, no sign-up needed; free hosting, so the first visit can take up to a
-            minute)</span></p>
-        <ul class="stack">
-          <li style="--icon: url(media/icons/tags/python.svg)">Python</li>
-          <li style="--icon: url(media/icons/tags/django.svg)">Django</li>
-          <li style="--icon: url(media/icons/tags/drf.svg)">Django REST Framework</li>
-          <li style="--icon: url(media/icons/tags/mongodb.svg)">MongoDB</li>
-          <li style="--icon: url(media/icons/tags/googlegemini.svg)">Gemini API</li>
-          <li style="--icon: url(media/icons/tags/bootstrap.svg)">Bootstrap</li>
-          <li style="--icon: url(media/icons/tags/javascript.svg)">JavaScript</li>
-          <li style="--icon: url(media/icons/tags/githubactions.svg)">GitHub Actions</li>
-          <li style="--icon: url(media/icons/tags/render.svg)">Render</li>
-        </ul>
-        <ul class="gallery" aria-label="Folio screenshots">
-          <li><a href="media/shots/folio-home.webp" data-caption="Folio: Home page"><img src="media/shots/folio-home-thumb.webp" width="960" height="600" loading="lazy" alt="Home page with a flowing green ribbon, the headline Your job search, finally organized, and a Try the demo link"><span>Home page</span></a></li>
-          <li><a href="media/shots/folio-dashboard.webp" data-caption="Folio: Overview"><img src="media/shots/folio-dashboard-thumb.webp" width="960" height="600" loading="lazy" alt="Overview page with status counts and latest applications"><span>Overview</span></a></li>
-          <li><a href="media/shots/folio-board.webp" data-caption="Folio: Kanban board"><img src="media/shots/folio-board-thumb.webp" width="960" height="600" loading="lazy" alt="Kanban board with applications in four status columns"><span>Kanban board</span></a></li>
-          <li><a href="media/shots/folio-add-dialog.webp" data-caption="Folio: Autofill from a job link"><img src="media/shots/folio-add-dialog-thumb.webp" width="960" height="600" loading="lazy" alt="New application dialog with the autofill box"><span>Autofill from a job link</span></a></li>
-          <li><a href="media/shots/folio-analysis.webp" data-caption="Folio: Job description analysis"><img src="media/shots/folio-analysis-thumb.webp" width="960" height="600" loading="lazy" alt="Job description analysis with summary, skills and things to note"><span>Job description analysis</span></a></li>
-          <li><a href="media/shots/folio-cv-match.webp" data-caption="Folio: CV match"><img src="media/shots/folio-cv-match-thumb.webp" width="960" height="600" loading="lazy" alt="CV match with a fit summary, quoted evidence and missing requirements"><span>CV match</span></a></li>
-        </ul>
-      </article>
-
-      <article class="project has-demo" data-cover="media/covers/mams.webp">
-        <figure class="demo">
-          <picture>
-            <source srcset="media/mams-still.webp" media="(prefers-reduced-motion: reduce)">
-            <img src="media/mams.webp" width="1600" height="1000" loading="lazy"
-              alt="A tour of MAMS: signing in, the staff clock in screen, the attendance calendar, leave, profile, the admin overview, the monthly report, leave approvals, a staff member&#x27;s calendar, marking attendance, office settings, dark mode and Bahasa Melayu">
-          </picture>
-        </figure>
-        <h3>MAMS</h3>
-        <p class="context">Android app for MTECH Sdn Bhd, 2026</p>
-        <p>A staff attendance app. Staff check in and out with a face scan, and only within 150 m of the office. Late
-          check-ins are flagged automatically, staff apply for leave with an optional medical certificate, and admins
-          see the day's attendance live and approve leave. Runs on Android and the web from one Flutter codebase.</p>
-        <p>Staff and admins can see each month on an attendance calendar, and admins can download a monthly report as a
-          PDF or spreadsheet. The app works in English and Bahasa Melayu, with light and dark mode. Admins can also set
-          the office's location, check-in range, opening hours and public holidays.</p>
-        <p class="view"><a target="_blank" rel="noopener" href="https://majorfrieza.github.io/MAMS/">Live demo</a>
-          <span class="note">(tap Demo staff or Demo admin, no sign-up needed)</span></p>
-        <ul class="stack">
-          <li style="--icon: url(media/icons/tags/flutter.svg)">Flutter</li>
-          <li style="--icon: url(media/icons/tags/dart.svg)">Dart</li>
-          <li style="--icon: url(media/icons/tags/firebase.svg)">Firebase</li>
-          <li style="--icon: url(media/icons/tags/mlkit.svg)">Google ML Kit</li>
-          <li style="--icon: url(media/icons/tags/githubactions.svg)">GitHub Actions</li>
-        </ul>
-        <ul class="gallery" aria-label="MAMS screenshots">
-          <li><a href="media/shots/mams-staff-clock.webp" data-caption="MAMS: Clock in"><img src="media/shots/mams-staff-clock-thumb.webp" width="960" height="600" loading="lazy" alt="Staff clock in screen with today&#x27;s status and recent attendance"><span>Clock in</span></a></li>
-          <li><a href="media/shots/mams-staff-leave.webp" data-caption="MAMS: Leave"><img src="media/shots/mams-staff-leave-thumb.webp" width="960" height="600" loading="lazy" alt="Leave page with balances and past requests"><span>Leave</span></a></li>
-          <li><a href="media/shots/mams-admin-overview.webp" data-caption="MAMS: Attendance overview"><img src="media/shots/mams-admin-overview-thumb.webp" width="960" height="600" loading="lazy" alt="Admin overview with today&#x27;s numbers and live check-ins"><span>Attendance overview</span></a></li>
-          <li><a href="media/shots/mams-admin-approvals.webp" data-caption="MAMS: Leave approvals"><img src="media/shots/mams-admin-approvals-thumb.webp" width="960" height="600" loading="lazy" alt="Leave approvals with dates, reason and balance after approval"><span>Leave approvals</span></a></li>
-          <li><a href="media/shots/mams-staff-calendar.webp" data-caption="MAMS: Attendance calendar"><img src="media/shots/mams-staff-calendar-thumb.webp" width="960" height="600" loading="lazy" alt="Attendance calendar for December with on time, late and leave days coloured, the month&#x27;s totals and the details of one day"><span>Attendance calendar</span></a></li>
-          <li><a href="media/shots/mams-monthly-report.webp" data-caption="MAMS: Monthly report"><img src="media/shots/mams-monthly-report-thumb.webp" width="960" height="600" loading="lazy" alt="Monthly report dialog with a month picker and buttons to download a PDF or spreadsheet"><span>Monthly report</span></a></li>
-          <li><a href="media/shots/mams-phones.webp" data-caption="MAMS: On a phone"><img src="media/shots/mams-phones-thumb.webp" width="960" height="600" loading="lazy" alt="Phone screens of MAMS for staff and admins"><span>On a phone</span></a></li>
         </ul>
       </article>
 
@@ -362,28 +256,41 @@
         </ul>
       </article>
 
-      <article class="project" data-cover="media/covers/meteorshield.webp">
-        <h3>MeteorShield Sarawak</h3>
-        <p class="context">NASA Space Apps Challenge, 2025</p>
-        <p>A warning and risk visualisation tool for asteroids and earthquakes that could affect Sarawak and Southeast
-          Asia. It pulls asteroid data from NASA's NEO Feed API and earthquake data from USGS, and shows both on hazard
-          maps.</p>
-        <p>You can simulate an impact (blast radius, crater, tsunami and seismic effects), and it uses the Gemini API to write a
-          short summary and a PDF report for emergency planning. There is also a mode where you click any spot on the
-          map and launch an asteroid at it, to help people understand planetary defence.</p>
-        <p class="view"><a target="_blank" rel="noopener" href="https://meteorshield-sarawak.streamlit.app/">Live
-            demo</a></p>
+      <article class="project has-demo" data-cover="media/covers/presence-counter.webp">
+        <figure class="demo">
+          <picture>
+            <source srcset="media/cctv-still.webp" media="(prefers-reduced-motion: reduce)">
+            <img src="media/cctv.webp" width="1200" height="712" loading="lazy"
+              alt="A tour of Presence Counter: the dashboard with people inside and busy hours, the cameras page, a camera watched live with people boxed, all cameras live at once, video playback with jumps between crossings, and drawing a counting line">
+          </picture>
+        </figure>
+        <h3>Presence Counter</h3>
+        <p class="context">People counting from CCTV, built for the UNIMAS Sports Centre, 2026</p>
+        <p>A prototype that watches the Sports Centre's existing CCTV cameras and counts people walking in and out
+          across a line drawn on each camera. The dashboard shows how many people are inside each venue right now, the
+          busiest hours and a weekday heatmap, and warns when a venue is nearly full or a camera stops working.</p>
+        <p>People are detected with YOLO11 and followed from frame to frame with ByteTrack. Each crossing is saved as
+          one small database record, and no video or faces are stored. Reports download as PDF or Excel, and the whole
+          system runs on a campus server with Docker Compose.</p>
+        <p class="note">The code is private because it was built for UNIMAS.</p>
         <ul class="stack">
           <li style="--icon: url(media/icons/tags/python.svg)">Python</li>
-          <li style="--icon: url(media/icons/tags/streamlit.svg)">Streamlit</li>
-          <li style="--icon: url(media/icons/tags/googlegemini.svg)">Gemini API</li>
-          <li>Folium</li>
-          <li style="--icon: url(media/icons/tags/plotly.svg)">Plotly</li>
-          <li>Matplotlib</li>
-          <li style="--icon: url(media/icons/tags/pandas.svg)">Pandas</li>
+          <li style="--icon: url(media/icons/tags/django.svg)">Django</li>
+          <li style="--icon: url(media/icons/tags/javascript.svg)">JavaScript</li>
+          <li style="--icon: url(media/icons/tags/yolo.svg)">YOLO11</li>
+          <li style="--icon: url(media/icons/tags/pytorch.svg)">PyTorch</li>
+          <li>ByteTrack</li>
+          <li style="--icon: url(media/icons/tags/opencv.svg)">OpenCV</li>
+          <li style="--icon: url(media/icons/tags/postgresql.svg)">PostgreSQL</li>
+          <li style="--icon: url(media/icons/tags/docker.svg)">Docker</li>
+          <li style="--icon: url(media/icons/tags/pytest.svg)">pytest</li>
         </ul>
-        <ul class="gallery" aria-label="MeteorShield Sarawak screenshots">
-          <li><a href="media/shots/meteor-globe.webp" data-caption="MeteorShield Sarawak: Impact simulation"><img src="media/shots/meteor-globe-thumb.webp" width="960" height="600" loading="lazy" alt="A globe centred on Kuching with the blast, tsunami and seismic zones of a simulated asteroid impact, and recent earthquakes as orange dots"><span>Impact simulation</span></a></li>
+        <ul class="gallery" aria-label="Presence Counter screenshots">
+          <li><a href="media/shots/cctv-dashboard.webp" data-caption="Presence Counter: Dashboard"><img src="media/shots/cctv-dashboard-thumb.webp" width="960" height="600" loading="lazy" alt="Dashboard with people inside against the venue limit, busy hours and a weekday heatmap"><span>Dashboard</span></a></li>
+          <li><a href="media/shots/cctv-live-wall.webp" data-caption="Presence Counter: All cameras live"><img src="media/shots/cctv-live-wall-thumb.webp" width="960" height="600" loading="lazy" alt="Three live camera tiles with people boxed"><span>All cameras live</span></a></li>
+          <li><a href="media/shots/cctv-camera-setup.webp" data-caption="Presence Counter: Drawing the counting line"><img src="media/shots/cctv-camera-setup-thumb.webp" width="960" height="600" loading="lazy" alt="Camera setup page with a counting line drawn on a snapshot"><span>Drawing the counting line</span></a></li>
+          <li><a href="media/shots/cctv-pdf-report.webp" data-caption="Presence Counter: PDF report"><img src="media/shots/cctv-pdf-report-thumb.webp" width="960" height="600" loading="lazy" alt="First page of a PDF visitor report with number tiles and charts"><span>PDF report</span></a></li>
+          <li><a href="media/shots/cctv-phones.webp" data-caption="Presence Counter: On a phone"><img src="media/shots/cctv-phones-thumb.webp" width="960" height="600" loading="lazy" alt="Phone screens of the dashboard, its charts, a live camera and video playback"><span>On a phone</span></a></li>
         </ul>
       </article>
 
@@ -431,6 +338,140 @@
         </ul>
         <ul class="gallery" aria-label="Student Financial Aid App screenshots">
           <li><a href="media/shots/reka-1.webp" data-caption="Student Financial Aid App: Home"><img src="media/shots/reka-1-thumb.webp" width="960" height="600" loading="lazy" alt="App home with a green Selamat Datang banner, a Mohon Sekarang button and session 2026/2027, and three cards: Student Financial Aid Application, Application List and Pending Approvals"><span>Home</span></a></li>
+        </ul>
+      </article>
+
+      <article class="project has-demo" data-cover="media/covers/folio.webp">
+        <figure class="demo">
+          <picture>
+            <source srcset="media/folio-still.webp" media="(prefers-reduced-motion: reduce)">
+            <img src="media/folio.webp" width="1600" height="1000" loading="lazy"
+              alt="A tour of Folio: the home page, the demo overview, moving a card on the Kanban board, filling in a new application from pasted job text, an AI CV match, and switching to light mode">
+          </picture>
+        </figure>
+        <h3>Folio</h3>
+        <p class="context">Personal project, 2026</p>
+        <p>A job application tracker. Paste a job link and it fills in the application for you, then track it on a
+          Kanban board from Applied to Offer. Add your CV and the Gemini API compares it with the job, quoting the
+          parts of your CV that match and listing what is missing.</p>
+        <p>Every detail the AI pulls from a job page is checked against the page text before it is used, and each
+          user only sees their own applications through the REST API.</p>
+        <p class="view"><a target="_blank" rel="noopener"
+            href="https://ai-powered-job-application-tracker-ggdf.onrender.com/">Live demo</a> <span
+            class="note">(click Try the demo, no sign-up needed; free hosting, so the first visit can take up to a
+            minute)</span></p>
+        <ul class="stack">
+          <li style="--icon: url(media/icons/tags/python.svg)">Python</li>
+          <li style="--icon: url(media/icons/tags/django.svg)">Django</li>
+          <li style="--icon: url(media/icons/tags/drf.svg)">Django REST Framework</li>
+          <li style="--icon: url(media/icons/tags/mongodb.svg)">MongoDB</li>
+          <li style="--icon: url(media/icons/tags/googlegemini.svg)">Gemini API</li>
+          <li style="--icon: url(media/icons/tags/bootstrap.svg)">Bootstrap</li>
+          <li style="--icon: url(media/icons/tags/javascript.svg)">JavaScript</li>
+          <li style="--icon: url(media/icons/tags/githubactions.svg)">GitHub Actions</li>
+          <li style="--icon: url(media/icons/tags/render.svg)">Render</li>
+        </ul>
+        <ul class="gallery" aria-label="Folio screenshots">
+          <li><a href="media/shots/folio-home.webp" data-caption="Folio: Home page"><img src="media/shots/folio-home-thumb.webp" width="960" height="600" loading="lazy" alt="Home page with the headline Your job search, finally organized, buttons to create an account or try the demo, and a preview of the applications board"><span>Home page</span></a></li>
+          <li><a href="media/shots/folio-dashboard.webp" data-caption="Folio: Overview"><img src="media/shots/folio-dashboard-thumb.webp" width="960" height="600" loading="lazy" alt="Overview page with status counts and latest applications"><span>Overview</span></a></li>
+          <li><a href="media/shots/folio-board.webp" data-caption="Folio: Kanban board"><img src="media/shots/folio-board-thumb.webp" width="960" height="600" loading="lazy" alt="Kanban board with applications in four status columns"><span>Kanban board</span></a></li>
+          <li><a href="media/shots/folio-add-dialog.webp" data-caption="Folio: Autofill from a job link"><img src="media/shots/folio-add-dialog-thumb.webp" width="960" height="600" loading="lazy" alt="New application dialog with the autofill box"><span>Autofill from a job link</span></a></li>
+          <li><a href="media/shots/folio-analysis.webp" data-caption="Folio: Job description analysis"><img src="media/shots/folio-analysis-thumb.webp" width="960" height="600" loading="lazy" alt="Job description analysis with summary, skills and things to note"><span>Job description analysis</span></a></li>
+          <li><a href="media/shots/folio-cv-match.webp" data-caption="Folio: CV match"><img src="media/shots/folio-cv-match-thumb.webp" width="960" height="600" loading="lazy" alt="CV match with a fit summary, quoted evidence and missing requirements"><span>CV match</span></a></li>
+        </ul>
+      </article>
+
+      <article class="project has-demo" data-cover="media/covers/selera.webp">
+        <figure class="demo">
+          <picture>
+            <source srcset="media/selera-still.webp" media="(prefers-reduced-motion: reduce)">
+            <img src="media/selera.webp" width="1600" height="1000" loading="lazy"
+              alt="A tour of Selera: the welcome page, signing in, browsing a stall menu, checking out, live order tracking with a pickup code, and the seller's kitchen board">
+          </picture>
+        </figure>
+        <h3>Selera</h3>
+        <p class="context">Final year project, UNIMAS, 2026</p>
+        <p>Campus food pickup for UNIMAS. Students and staff order from campus stalls ahead of time, pay with the
+          stall's own QR code, and follow the order live until it is ready, with a short pickup code to show at the
+          counter. Sellers get a live order board and manage their own menus, and customers can rate their orders.</p>
+        <p>One Flutter codebase runs on Android and the web. I took it from UI/UX wireframes through to deployment,
+          with the Realtime Database security rules tested on the Firebase emulator. Formerly called UNIMAS FoodHub.</p>
+        <p class="view"><a target="_blank" rel="noopener" href="https://majorfrieza.github.io/selera/">Live demo</a>
+          <span class="note">(tap Demo customer or Demo seller, no sign-up needed)</span></p>
+        <ul class="stack">
+          <li style="--icon: url(media/icons/tags/flutter.svg)">Flutter</li>
+          <li style="--icon: url(media/icons/tags/dart.svg)">Dart</li>
+          <li style="--icon: url(media/icons/tags/firebase.svg)">Firebase</li>
+          <li style="--icon: url(media/icons/tags/jest.svg)">Jest</li>
+          <li style="--icon: url(media/icons/tags/githubactions.svg)">GitHub Actions</li>
+        </ul>
+        <ul class="gallery" aria-label="Selera screenshots">
+          <li><a href="media/shots/selera-home.webp" data-caption="Selera: Customer home"><img src="media/shots/selera-home-thumb.webp" width="960" height="600" loading="lazy" alt="Customer home screen with a banner, cuisine filters and popular dishes"><span>Customer home</span></a></li>
+          <li><a href="media/shots/selera-tracking.webp" data-caption="Selera: Live order tracking"><img src="media/shots/selera-tracking-thumb.webp" width="960" height="600" loading="lazy" alt="Order tracking page with a pickup code and live status steps"><span>Live order tracking</span></a></li>
+          <li><a href="media/shots/selera-seller-orders.webp" data-caption="Selera: Seller order board"><img src="media/shots/selera-seller-orders-thumb.webp" width="960" height="600" loading="lazy" alt="Seller orders in New, In the kitchen and Ready for pickup columns"><span>Seller order board</span></a></li>
+          <li><a href="media/shots/selera-seller-dashboard.webp" data-caption="Selera: Seller dashboard"><img src="media/shots/selera-seller-dashboard-thumb.webp" width="960" height="600" loading="lazy" alt="Seller dashboard with today&#x27;s orders, revenue and rating"><span>Seller dashboard</span></a></li>
+          <li><a href="media/shots/selera-phones.webp" data-caption="Selera: On a phone"><img src="media/shots/selera-phones-thumb.webp" width="960" height="600" loading="lazy" alt="Five phone screens of Selera"><span>On a phone</span></a></li>
+        </ul>
+      </article>
+
+      <article class="project has-demo" data-cover="media/covers/mams.webp">
+        <figure class="demo">
+          <picture>
+            <source srcset="media/mams-still.webp" media="(prefers-reduced-motion: reduce)">
+            <img src="media/mams.webp" width="1600" height="1000" loading="lazy"
+              alt="A tour of MAMS: signing in, the staff clock in screen, the attendance calendar, leave, profile, the admin overview, the monthly report, leave approvals, a staff member&#x27;s calendar, marking attendance, office settings, dark mode and Bahasa Melayu">
+          </picture>
+        </figure>
+        <h3>MAMS</h3>
+        <p class="context">Android app for MTECH Sdn Bhd, 2026</p>
+        <p>A staff attendance app. Staff check in and out with a face scan, and only within 150 m of the office. Late
+          check-ins are flagged automatically, staff apply for leave with an optional medical certificate, and admins
+          see the day's attendance live and approve leave. Runs on Android and the web from one Flutter codebase.</p>
+        <p>Staff and admins can see each month on an attendance calendar, and admins can download a monthly report as a
+          PDF or spreadsheet. The app works in English and Bahasa Melayu, with light and dark mode. Admins can also set
+          the office's location, check-in range, opening hours and public holidays.</p>
+        <p class="view"><a target="_blank" rel="noopener" href="https://majorfrieza.github.io/MAMS/">Live demo</a>
+          <span class="note">(tap Demo staff or Demo admin, no sign-up needed)</span></p>
+        <ul class="stack">
+          <li style="--icon: url(media/icons/tags/flutter.svg)">Flutter</li>
+          <li style="--icon: url(media/icons/tags/dart.svg)">Dart</li>
+          <li style="--icon: url(media/icons/tags/firebase.svg)">Firebase</li>
+          <li style="--icon: url(media/icons/tags/mlkit.svg)">Google ML Kit</li>
+          <li style="--icon: url(media/icons/tags/githubactions.svg)">GitHub Actions</li>
+        </ul>
+        <ul class="gallery" aria-label="MAMS screenshots">
+          <li><a href="media/shots/mams-staff-clock.webp" data-caption="MAMS: Clock in"><img src="media/shots/mams-staff-clock-thumb.webp" width="960" height="600" loading="lazy" alt="Staff clock in screen with today&#x27;s status and recent attendance"><span>Clock in</span></a></li>
+          <li><a href="media/shots/mams-staff-leave.webp" data-caption="MAMS: Leave"><img src="media/shots/mams-staff-leave-thumb.webp" width="960" height="600" loading="lazy" alt="Leave page with balances and past requests"><span>Leave</span></a></li>
+          <li><a href="media/shots/mams-admin-overview.webp" data-caption="MAMS: Attendance overview"><img src="media/shots/mams-admin-overview-thumb.webp" width="960" height="600" loading="lazy" alt="Admin overview with today&#x27;s numbers and live check-ins"><span>Attendance overview</span></a></li>
+          <li><a href="media/shots/mams-admin-approvals.webp" data-caption="MAMS: Leave approvals"><img src="media/shots/mams-admin-approvals-thumb.webp" width="960" height="600" loading="lazy" alt="Leave approvals with dates, reason and balance after approval"><span>Leave approvals</span></a></li>
+          <li><a href="media/shots/mams-staff-calendar.webp" data-caption="MAMS: Attendance calendar"><img src="media/shots/mams-staff-calendar-thumb.webp" width="960" height="600" loading="lazy" alt="Attendance calendar for December with on time, late and leave days coloured, the month&#x27;s totals and the details of one day"><span>Attendance calendar</span></a></li>
+          <li><a href="media/shots/mams-monthly-report.webp" data-caption="MAMS: Monthly report"><img src="media/shots/mams-monthly-report-thumb.webp" width="960" height="600" loading="lazy" alt="Monthly report dialog with a month picker and buttons to download a PDF or spreadsheet"><span>Monthly report</span></a></li>
+          <li><a href="media/shots/mams-phones.webp" data-caption="MAMS: On a phone"><img src="media/shots/mams-phones-thumb.webp" width="960" height="600" loading="lazy" alt="Phone screens of MAMS for staff and admins"><span>On a phone</span></a></li>
+        </ul>
+      </article>
+
+      <article class="project" data-cover="media/covers/meteorshield.webp">
+        <h3>MeteorShield Sarawak</h3>
+        <p class="context">NASA Space Apps Challenge, 2025</p>
+        <p>A warning and risk visualisation tool for asteroids and earthquakes that could affect Sarawak and Southeast
+          Asia. It pulls asteroid data from NASA's NEO Feed API and earthquake data from USGS, and shows both on hazard
+          maps.</p>
+        <p>You can simulate an impact (blast radius, crater, tsunami and seismic effects), and it uses the Gemini API to write a
+          short summary and a PDF report for emergency planning. There is also a mode where you click any spot on the
+          map and launch an asteroid at it, to help people understand planetary defence.</p>
+        <p class="view"><a target="_blank" rel="noopener" href="https://meteorshield-sarawak.streamlit.app/">Live
+            demo</a></p>
+        <ul class="stack">
+          <li style="--icon: url(media/icons/tags/python.svg)">Python</li>
+          <li style="--icon: url(media/icons/tags/streamlit.svg)">Streamlit</li>
+          <li style="--icon: url(media/icons/tags/googlegemini.svg)">Gemini API</li>
+          <li>Folium</li>
+          <li style="--icon: url(media/icons/tags/plotly.svg)">Plotly</li>
+          <li>Matplotlib</li>
+          <li style="--icon: url(media/icons/tags/pandas.svg)">Pandas</li>
+        </ul>
+        <ul class="gallery" aria-label="MeteorShield Sarawak screenshots">
+          <li><a href="media/shots/meteor-globe.webp" data-caption="MeteorShield Sarawak: Impact simulation"><img src="media/shots/meteor-globe-thumb.webp" width="960" height="600" loading="lazy" alt="A globe centred on Kuching with the blast, tsunami and seismic zones of a simulated asteroid impact, and recent earthquakes as orange dots"><span>Impact simulation</span></a></li>
         </ul>
       </article>
       </div>
